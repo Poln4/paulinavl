@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morphosyntactic Features for CEFR Classification of L2 Spanish — Paulina Valenzuela Lagos</title>
+<meta name="description" content="NeurIPS 2026 · LatinX in AI poster, Sydney. Acquisition-informed morphosyntactic features for CEFR text classification of L2 Spanish, and what changed after re-testing under stricter conditions.">
+<meta property="og:title" content="Morphosyntactic Features for CEFR Classification of L2 Spanish">
+<meta property="og:description" content="NeurIPS 2026 · LatinX in AI poster by Paulina Valenzuela Lagos. The results, and where each claim stands after re-testing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://paulinavl.com/lxai/">
+<link rel="canonical" href="https://paulinavl.com/lxai/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f6f8f9; --surface: #ffffff; --fg: #16232b; --muted: #55656f; --line: #d9e1e5;
+  --accent: #0e6a7a; --accent-soft: #e2f0f2;
+  --ok: #1d7a46; --ok-bg: #e3f3e9; --up: #0e6a7a; --up-bg: #dff0f3;
+  --warn: #9a5b00; --warn-bg: #fbefd9; --note: #6b4fa0; --note-bg: #eee8f8;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f171c; --surface: #16222a; --fg: #e4ecef; --muted: #9aabb4; --line: #263740;
+    --accent: #5cc3d3; --accent-soft: #15333a;
+    --ok: #6fd39a; --ok-bg: #143223; --up: #5cc3d3; --up-bg: #133038;
+    --warn: #f0b85c; --warn-bg: #3a2a10; --note: #b9a2ec; --note-bg: #2a2140;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.wrap {
+  max-width: 720px; margin: 0 auto; padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px;
+}
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px;
+  font-size: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.topbar .me { font-weight: 600; color: var(--fg); text-decoration: none; }
+.topbar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1, h2 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(28px, 5.4vw, 40px); font-weight: 700; }
+h2 { font-size: 22px; font-weight: 600; }
+p { margin: 0; }
+.lede { color: var(--muted); font-size: 17px; max-width: 62ch; }
+header { display: flex; flex-direction: column; gap: 14px; }
+.byline { font-size: 15px; color: var(--muted); }
+.byline strong { color: var(--fg); font-weight: 600; }
+.hello { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fig { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fig .v { font-family: var(--mono); font-size: 22px; font-variant-numeric: tabular-nums; }
+.fig .k { font-size: 14px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 480px) { .figs { grid-template-columns: 1fr; } }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.checks li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; border-radius: 3px;
+  border: 2px solid var(--accent); background: var(--accent-soft); }
+.ledger { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 16px 0;
+  border-bottom: 1px solid var(--line); align-items: start; }
+.chip { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 999px; text-align: center; justify-self: start; white-space: nowrap; font-style: normal; }
+.chip.ok { color: var(--ok); background: var(--ok-bg); }
+.chip.up { color: var(--up); background: var(--up-bg); }
+.chip.warn { color: var(--warn); background: var(--warn-bg); }
+.chip.note { color: var(--note); background: var(--note-bg); }
+.claim { font-weight: 600; }
+.now { color: var(--muted); font-size: 15px; margin-top: 4px; }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; gap: 8px; } }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); }
+.tablewrap { overflow-x: auto; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); border: 1px solid var(--line); }
+.cmp th, .cmp td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+.cmp tbody tr:last-child th, .cmp tbody tr:last-child td { border-bottom: 0; }
+.cmp thead th { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.cmp tbody th { font-weight: 500; color: var(--muted); }
+.cmp td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.cmp td:last-child { color: var(--accent); }
+.tryit { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.tryit .btn { align-self: flex-start; background: var(--accent); color: var(--bg); text-decoration: none;
+  font-weight: 600; padding: 8px 16px; border-radius: 8px; }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.more a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 16px; text-decoration: none; color: var(--fg); }
+.more a:hover { border-color: var(--accent); }
+.more b { display: block; font-family: var(--display); font-size: 17px; color: var(--accent); }
+.more span { font-size: 14px; color: var(--muted); }
+@media (max-width: 480px) { .more { grid-template-columns: 1fr; } }
+footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: 14px; color: var(--muted);
+  display: flex; flex-direction: column; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
 
+  <div class="topbar">
+    <a class="me" href="/story/">Paulina Valenzuela Lagos · 范寶琳</a>
+    <nav aria-label="Site">
+      <a href="/home/">Projects</a>
+      <a href="/story/">Full story</a>
+      <a href="/story/#carla-model">CARLA</a>
+    </nav>
+  </div>
+
+  <header>
+    <div class="eyebrow">NeurIPS 2026 · LatinX in AI · Sydney, 7 December</div>
+    <h1>Morphosyntactic Features for CEFR Text Classification of L2 Spanish</h1>
+    <p class="lede">An Acquisition-Informed Comparison Against L1-Designed Readability Tools</p>
+    <p class="byline"><strong>Paulina Valenzuela Lagos</strong> · Ph.D. candidate, Digital Learning &amp; Education, National Taiwan University of Science and Technology (NTUST), Taipei</p>
+    <p class="hello">Saw the poster? Welcome. This page has the paper's results, plus an honest update: since submitting, I re-tested the findings under stricter conditions, and the ledger below says which conclusions held and which ones to read differently.</p>
+    <div class="contact">
+      <a href="mailto:paoo.ss@gmail.com">paoo.ss@gmail.com</a>
+      <a href="https://orcid.org/0009-0006-1635-7823">ORCID</a>
+      <a href="https://linkedin.com/in/paulina-valenzuela-lagos">LinkedIn</a>
+      <a href="https://github.com/Poln4">GitHub</a>
+      <a href="https://neurips.cc/virtual/2026/loc/sydney/affinity-event/137770">NeurIPS event page</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>The paper's results</h2>
+    <div class="figs">
+      <div class="fig"><span class="v">.876</span><span class="k">QWK of the 53-feature morphosyntactic model, 10-fold CV, 822 texts</span></div>
+      <div class="fig"><span class="v">.837 vs .812</span><span class="k">Morphosyntax vs BERTIN once whole books are kept out of training</span></div>
+      <div class="fig"><span class="v">.047</span><span class="k">QWK of Spaulding (1956), the only L2-designed Spanish formula</span></div>
+      <div class="fig"><span class="v">#1</span><span class="k">Subjunctive-mood ratio, the strongest single feature</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Update · December 2026, with corrected tense counting</div>
+    <h2>The paper's model, refit with corrected tenses</h2>
+    <p class="lede">I refit the same 53 features with the same folds and classifier. Only the 12 tense features changed. Before refitting, I confirmed that the original features reproduce the paper's per-fold scores exactly.</p>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">As published</th><th scope="col">Corrected tenses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">QWK, 10-fold</th><td>.876</td><td>.884</td></tr>
+          <tr><th scope="row">QWK, books kept apart</th><td>.837</td><td>.825</td></tr>
+          <tr><th scope="row">BERTIN, books kept apart</th><td>.812</td><td>.812</td></tr>
+          <tr><th scope="row">A1 accuracy</th><td>.804</td><td>.814</td></tr>
+          <tr><th scope="row">#1 feature</th><td>Subjunctive ratio</td><td>Subjunctive ratio</td></tr>
+          <tr><th scope="row">#2 feature</th><td>Tense entropy</td><td>Tense entropy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The 10-fold score is equivalent within ±.03. With books kept apart, the change is not significant, and the model stays above BERTIN by a smaller margin. All six baseline comparisons keep the same verdict after Holm correction, and every claim checked (above BERTIN with books kept apart, A1 advantage, C1–C2 as the main confusion, no single group matching the full set) still holds. The rules for this check were written before the refit.</p>
+  </section>
+
+  <section>
+    <h2>What I checked since</h2>
+    <ul class="checks">
+      <li><span>Kept every book entirely in either training or testing in all evaluations, not only in a robustness check.</span></li>
+      <li><span>Tested on publishers the model never saw during training.</span></li>
+      <li><span>Adjusted count features for text length, since text length varies a lot by CEFR level in this corpus.</span></li>
+      <li><span>Let the transformer read whole texts. In the paper it read only the first 512 tokens, which cut off most texts. I also compared other Spanish encoders.</span></li>
+      <li><span>Re-extracted toolkit features after finding a sentence-segmentation issue in the toolkit version used in the paper.</span></li>
+      <li><span>Fixed how tenses are counted. spaCy tags Spanish participles as past tense, so compound tenses (<i>he trabajado</i>, <i>había ido</i>) were almost never detected.</span></li>
+      <li><span>Corrected for multiple comparisons in every test.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Where each claim stands</h2>
+    <div class="legend" aria-hidden="true">
+      <span><i class="chip up">Stronger</i></span>
+      <span><i class="chip ok">Holds</i></span>
+      <span><i class="chip warn">Revise</i></span>
+      <span><i class="chip note">Caveat</i></span>
+    </div>
+    <div class="ledger">
+      <div class="row"><span class="chip up">Stronger</span><div>
+        <p class="claim">Linguistic features hold up better than transformer embeddings on unseen material.</p>
+        <p class="now">The gap is larger on unseen publishers than on unseen books. It remains when the transformer reads whole texts, when other Spanish encoders are used, and when whole books are resampled.</p></div></div>
+      <div class="row"><span class="chip ok">Holds</span><div>
+        <p class="claim">Spaulding's formula performs close to chance.</p>
+        <p class="now">Confirmed under the stricter evaluation.</p></div></div>
+      <div class="row"><span class="chip ok">Holds</span><div>
+        <p class="claim">The subjunctive is a key level signal.</p>
+        <p class="now">After the tense correction it is still among the clearest signals at A1 and B2, together with relative-clause structures.</p></div></div>
+      <div class="row"><span class="chip ok">Holds</span><div>
+        <p class="claim">Combining feature families works better than any single family.</p>
+        <p class="now">Consistent with later tests. Morphology carries the most weight at A1, and removing it lowers transfer to unseen publishers the most.</p></div></div>
+      <div class="row"><span class="chip warn">Revise</span><div>
+        <p class="claim">The composite toolkits outperform the morphosyntactic model.</p>
+        <p class="now">After correcting for multiple comparisons and keeping books apart, the difference is not significant. The toolkits do not transfer better to unseen publishers.</p></div></div>
+      <div class="row"><span class="chip warn">Revise</span><div>
+        <p class="claim">The paper's absolute scores.</p>
+        <p class="now">Under standard 10-fold splits, chapters of the same book appear in both training and testing. Read those scores as an upper bound. Scores are lower under the stricter design, as expected.</p></div></div>
+      <div class="row"><span class="chip note">Caveat</span><div>
+        <p class="claim">The C1–C2 confusion.</p>
+        <p class="now">The C1 texts come from very few sources, so the C1/C2 boundary cannot be tested reliably with this corpus.</p></div></div>
+      <div class="row"><span class="chip ok">Fixed</span><div>
+        <p class="claim">The tense features (tense entropy ranked #2 in the paper).</p>
+        <p class="now">With the counting corrected, compound tenses are detected in most texts instead of almost none, tense entropy tracks level more closely, and the pluperfect becomes a clear level signal. Overall accuracy is unchanged. The subjunctive ratio is based on mood and was never affected. Refitting the paper's 53-feature model with corrected tenses leaves its conclusions unchanged (see above).</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="tryit">
+      <div class="eyebrow">Try it</div>
+      <h2>CARLA: paste a Spanish text, get a CEFR level</h2>
+      <p>CARLA is the readability app that grew out of this research line, named after my goddaughter. It is free to use in the browser.</p>
+      <a class="btn" href="https://carla-sla.streamlit.app">Open CARLA →</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>More from me</h2>
+    <div class="more">
+      <a href="/story/"><b>The full story</b><span>Teaching, research, and everything I've built, in EN · ES · 中文.</span></a>
+      <a href="/home/"><b>All projects</b><span>A passport of side projects. Get it stamped.</span></a>
+      <a href="https://zhuyin101.paulinavl.com"><b>Zhuyin · 注音</b><span>Zhuyin with real words, for Spanish speakers.</span></a>
+      <a href="https://zebras.paulinavl.com"><b>Zebras</b><span>ZebraUp and ZebraPace, free tools for rare and complex conditions.</span></a>
+    </div>
+  </section>
+
+  <footer>
+    <p>The full results of the extended model are part of a study in preparation and are not reported here.</p>
+    <p>Corpus: 822 Spanish texts, CEFR A1–C2, from graded readers and exam-aligned materials.</p>
+  </footer>
+</div>
+</body>
+</html>
