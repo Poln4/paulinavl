@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-cards="preview">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kalam:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;600;700&family=Nunito:wght@400;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=VT323&family=Noto+Serif+TC:wght@600&family=Kalam:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#FEFDFB;
@@ -505,6 +505,194 @@
   .reading-badge:hover{ border-color:var(--teal); }
   .reading-badge-label{ font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--ink); }
   .reading-badge-sub{ font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); }
+
+  /* ================= PROJECT SKINS =================
+     Each project box borrows the identity of the site it links to.
+     html[data-cards="preview"]  -> the box looks like a small preview of that site
+     html[data-cards="accent"]   -> the box keeps this page's marker/chalk look,
+                                    with the site's colour, title font and one signature detail */
+  .skin .skin-head{ display:none; }
+  html[data-cards] .skin .skin-head{ display:block; }
+  .sh-chrome{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:9px 16px; font-size:12.5px; line-height:1.4; }
+  .sh-chrome b{ font-weight:700; }
+  .sh-sig{ padding:14px 16px 4px; }
+
+  /* ---- shared: preview mode ---- */
+  html[data-cards="preview"] .skin{
+    background:var(--bg-panel); color:var(--ink); font-family:var(--font-body);
+    border:1px solid var(--rule); overflow:hidden; box-shadow:none;
+  }
+  html[data-cards="preview"] .card.skin .skin-head{ margin:-20px -22px 14px; }
+  html[data-cards="preview"] .spotlight.skin .skin-head{ margin:-24px -24px 16px; }
+  html[data-cards="preview"] .skin h4{ font-family:var(--font-display); color:var(--ink); }
+  html[data-cards="preview"] .skin .tag{ color:var(--teal); border-color:var(--teal); }
+
+  /* ---- shared: accent mode ---- */
+  html[data-cards="accent"] .skin .sh-chrome{ display:none; }
+  html[data-cards="accent"] .skin .sh-sig{ padding:0; margin:0 0 12px; }
+  html[data-cards="accent"] .skin{ border-color:var(--acc); }
+  html[data-cards="accent"] .skin h4{ font-family:var(--tfont); color:var(--acc); }
+  html[data-cards="accent"] .skin .tag{ color:var(--acc); border-color:var(--acc); }
+  html[data-cards="accent"] .skin .flag{ background:var(--acc); }
+  html[data-cards="accent"] .spotlight.flagship.skin{ box-shadow:6px 6px 0 var(--acc); }
+
+  /* ---------- CARLA · Streamlit app ---------- */
+  .skin-carla{ --acc:#d93a35; --tfont:'Source Sans 3', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-carla{ --acc:#ff8a85; }
+  html[data-cards="preview"] .skin-carla{
+    --bg:#ffffff; --bg-panel:#ffffff; --ink:#31333f; --ink-soft:#555867; --red:#ff4b4b; --teal:#ff4b4b; --rule:#e6e6ea;
+    --font-display:'Source Sans 3', 'Noto Sans TC', sans-serif; --font-body:'Source Sans 3', 'Noto Sans TC', sans-serif;
+    border-radius:12px; box-shadow:0 2px 14px rgba(49,51,63,.12);
+  }
+  html[data-cards="preview"] .skin-carla h4{ font-size:34px; letter-spacing:-.01em; }
+  html[data-cards="preview"] .skin-carla .flag{ background:#ff4b4b; color:#fff; font-family:'Source Sans 3',sans-serif; }
+  html[data-cards="preview"] .skin-carla .btn.primary{ border-radius:8px; font-family:'Source Sans 3',sans-serif; }
+  .skin-carla .sh-chrome{ position:relative; justify-content:space-between; border-bottom:1px solid var(--rule); font-family:'Source Sans 3',sans-serif; color:#808495; padding-top:13px; }
+  .skin-carla .st-bar{ position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,#ff4b4b,#ffbd45); }
+  .skin-carla .st-input{ background:#f0f2f6; color:#808495; border-radius:8px; padding:12px 14px; font-family:'Source Sans 3',sans-serif; font-size:15px; margin-bottom:10px; }
+  html[data-theme="dark"][data-cards="accent"] .skin-carla .st-input{ background:rgba(255,255,255,.07); color:var(--ink-soft); }
+  .skin-carla .st-levels{ display:grid; grid-template-columns:repeat(6,1fr); gap:4px; font-family:'Source Sans 3',sans-serif; font-weight:700; font-size:13px; text-align:center; }
+  .skin-carla .st-levels span{ border:1.5px solid var(--acc); color:var(--acc); border-radius:6px; padding:3px 0; opacity:.55; }
+  .skin-carla .st-levels span.on{ background:var(--acc); color:#fff; opacity:1; }
+  html[data-cards="preview"] .skin-carla .st-levels span{ border-color:#ff4b4b; color:#ff4b4b; }
+  html[data-cards="preview"] .skin-carla .st-levels span.on{ background:#ff4b4b; color:#fff; }
+
+  /* ---------- CKJ-ESP · dark comparative dictionary ---------- */
+  .skin-ckj{ --acc:#157567; --tfont:'Noto Serif TC', Georgia, serif; }
+  html[data-theme="dark"] .skin-ckj{ --acc:#5fd6c0; }
+  html[data-cards="preview"] .skin-ckj{
+    --acc:#3cc5ad; --bg-panel:#12151c; --ink:#e9ecf2; --ink-soft:#aab2c3; --red:#3cc5ad; --teal:#3cc5ad; --rule:rgba(255,255,255,.12);
+    --font-display:'Noto Serif TC', Georgia, serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:10px;
+  }
+  html[data-cards="preview"] .skin-ckj p{ font-size:16px; }
+  .skin-ckj .sh-chrome{ border-bottom:1px solid var(--rule); color:var(--ink-soft); font-family:'Inter',sans-serif; }
+  .skin-ckj .sh-chrome b{ color:var(--ink); letter-spacing:.04em; }
+  .skin-ckj .ck-tg{ margin-left:auto; letter-spacing:.2em; }
+  .skin-ckj .ck-entry{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; border-left:3px solid var(--acc); padding:4px 0 4px 14px; }
+  .skin-ckj .ck-w{ font-family:'Noto Serif TC', serif; font-size:28px; font-weight:600; line-height:1.2; color:var(--ink); }
+  .skin-ckj .ck-dot{ color:var(--acc); font-size:22px; }
+  .skin-ckj .ck-gl{ flex-basis:100%; font-family:var(--font-mono); font-size:12px; color:var(--acc); letter-spacing:.04em; }
+
+  /* ---------- NAS Project · GitHub repo ---------- */
+  .skin-gh{ --acc:#0969da; --tfont:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-gh{ --acc:#4493f8; }
+  html[data-cards="preview"] .skin-gh{
+    --bg-panel:#ffffff; --ink:#1f2328; --ink-soft:#59636e; --red:#0969da; --teal:#0969da; --rule:#d0d7de;
+    --font-display:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+    border-radius:6px;
+  }
+  html[data-cards="preview"] .skin-gh h4{ font-weight:600; font-size:22px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .skin-gh .sh-chrome{ background:#f6f8fa; border-bottom:1px solid #d0d7de; color:#1f2328; font-family:-apple-system,'Segoe UI',sans-serif; font-size:14px; }
+  .skin-gh .gh-repo b{ font-weight:600; color:#0969da; }
+  .skin-gh .gh-repo{ color:#0969da; }
+  .skin-gh .gh-pub{ border:1px solid #d0d7de; border-radius:2em; padding:0 8px; font-size:12px; color:#59636e; }
+  .skin-gh .gh-file{ font-family:var(--font-mono); font-size:12.5px; color:var(--acc); }
+  html[data-cards="preview"] .skin-gh .gh-file{ color:#1f2328; font-weight:600; }
+
+  /* ---------- Tone Stamp · retro window ---------- */
+  .skin-tone{ --acc:#000080; --tfont:'VT323', 'Noto Sans TC', monospace; }
+  html[data-theme="dark"] .skin-tone{ --acc:#a8b8ff; }
+  html[data-cards="accent"] .skin-tone h4{ font-size:28px; }
+  html[data-cards="preview"] .skin-tone{
+    --bg-panel:#ffffff; --ink:#000000; --ink-soft:#222222; --red:#000080; --teal:#000080; --rule:#000;
+    --font-display:'VT323', monospace; --font-body:Arial, Helvetica, 'Noto Sans TC', sans-serif;
+    border:4px solid #c0c0c0; outline:1px solid #000; border-radius:0;
+  }
+  html[data-cards="preview"] .skin-tone h4{ font-size:30px; font-weight:400; }
+  html[data-cards="preview"] .skin-tone .tag{ background:#c0c0c0; color:#000; border:2px solid; border-color:#fff #808080 #808080 #fff; border-radius:0; font-family:Arial,sans-serif; }
+  html[data-cards="preview"] .skin-tone a.link{ color:#000080; border-bottom-color:#000080; }
+  .skin-tone .sh-chrome{ display:block; padding:0; }
+  .skin-tone .w-title{ display:flex; align-items:center; gap:6px; background:#000080; color:#fff; font-family:'VT323',monospace; font-size:20px; padding:1px 3px; }
+  .skin-tone .w-box{ background:#c0c0c0; color:#000; padding:0 5px; border:1px solid #fff; }
+  .skin-tone .w-name{ flex:1; text-align:center; letter-spacing:.06em; }
+  .skin-tone .w-btns i{ font-style:normal; background:#c0c0c0; color:#000; display:inline-block; width:20px; text-align:center; margin-left:2px; border:1px solid; border-color:#fff #808080 #808080 #fff; }
+  .skin-tone .w-menu{ font-family:Arial,sans-serif; font-size:13px; color:#000; padding:3px 10px; border-bottom:2px solid #000; background:#fff; }
+  .skin-tone .sh-sig{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; }
+  .skin-tone .sh-sig span{ font-family:'Noto Sans TC',sans-serif; font-size:34px; font-weight:700; line-height:1.1; }
+  .skin-tone .sh-sig small{ flex-basis:100%; font-family:'VT323',monospace; font-size:17px; color:var(--ink-soft); }
+  .skin-tone .t1{ color:#e30000; } .skin-tone .t2{ color:#02a31a; } .skin-tone .t3{ color:#1510f0; } .skin-tone .t4{ color:#8900bf; } .skin-tone .t5{ color:#777; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t1{ color:#ff7070; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t2{ color:#5be37d; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t3{ color:#8fb0ff; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t4{ color:#d690ff; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t5{ color:#aaa; }
+
+  /* ---------- PerHora · calm dark iPhone app ---------- */
+  .skin-perhora{ --acc:#2a8a75; --tfont:'Inter', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-perhora{ --acc:#8fd4c1; }
+  html[data-cards="preview"] .skin-perhora{
+    --acc:#8fd4c1; --bg-panel:#141c1b; --ink:#eef3f1; --ink-soft:#a9bab5; --red:#8fd4c1; --teal:#8fd4c1; --rule:rgba(255,255,255,.1);
+    --font-display:'Inter', 'Noto Sans TC', sans-serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:22px;
+  }
+  html[data-cards="preview"] .skin-perhora h4{ font-size:24px; font-weight:700; letter-spacing:-.01em; }
+  html[data-cards="preview"] .skin-perhora p{ font-size:15px; line-height:1.65; }
+  .skin-perhora .sh-chrome{ justify-content:space-between; font-family:'Inter',sans-serif; color:var(--ink-soft); padding-top:14px; }
+  .skin-perhora .sh-chrome b{ color:var(--ink); font-size:14px; }
+  .skin-perhora .ph-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; max-width:360px; }
+  .skin-perhora .d{ display:flex; flex-direction:column; align-items:center; gap:3px; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--ink-soft); }
+  .skin-perhora .d i{ font-style:normal; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--acc); color:var(--acc); font-size:13px; }
+  .skin-perhora .d.done i{ background:var(--acc); color:var(--bg-panel); }
+  html[data-cards="accent"] .skin-perhora .d.done i{ color:var(--bg); }
+  .skin-perhora .d.today{ color:var(--ink); }
+  .skin-perhora .d.today i{ box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 35%, transparent); }
+  .skin-perhora .d.off i{ visibility:hidden; }
+
+  /* ---------- Zebras · ZebraUp + ZebraPace ---------- */
+  .skin-zebra{ --acc:#0f8f87; --tfont:'Nunito', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-zebra{ --acc:#5fe0d4; }
+  html[data-cards="preview"] .skin-zebra{
+    --acc:#0f9d94; --bg-panel:#ffffff; --ink:#1d1d1f; --ink-soft:#4a4a4f; --red:#0f8f87; --teal:#0f8f87; --rule:#e5e5ea;
+    --font-display:'Nunito', 'Noto Sans TC', sans-serif; --font-body:'Nunito', 'Noto Sans TC', sans-serif;
+    border-radius:22px;
+  }
+  html[data-cards="preview"] .skin-zebra h4{ font-weight:800; font-size:26px; }
+  html[data-cards="preview"] .skin-zebra .tag{ border-radius:999px; }
+  .skin-zebra .zb-stripes{ height:14px; background:repeating-linear-gradient(110deg,#151515 0 12px,#ffffff 12px 24px); }
+  html[data-cards="accent"] .skin-zebra .zb-stripes{ height:10px; border-radius:6px; margin-bottom:12px; }
+  .skin-zebra .sh-chrome{ font-family:'Nunito',sans-serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-zebra .sh-chrome b{ color:var(--ink); font-size:15px; }
+  .skin-zebra .zb-tag{ font-family:'Nunito',sans-serif; font-weight:700; color:var(--acc); }
+  .skin-zpace .zp-batt{ display:flex; align-items:center; gap:4px; }
+  .skin-zpace .zp-batt i{ width:30px; height:16px; border:2px solid var(--acc); border-radius:4px; }
+  .skin-zpace .zp-batt i.f{ background:var(--acc); }
+  .skin-zpace .zp-batt span{ margin-left:8px; font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:var(--acc); }
+
+  /* ---------- leehzn · warm cream, interlinear gloss ---------- */
+  .skin-leehzn{ --acc:#a64b26; --tfont:'Fraunces', Georgia, 'Noto Serif TC', serif; }
+  html[data-theme="dark"] .skin-leehzn{ --acc:#f2a37f; }
+  html[data-cards="accent"] .skin-leehzn h4{ font-style:italic; font-size:24px; }
+  html[data-cards="preview"] .skin-leehzn{
+    --acc:#a64b26; --bg-panel:#f8f3ee; --ink:#2b231d; --ink-soft:#6a5c50; --red:#a64b26; --teal:#a64b26; --rule:#e5d9cc;
+    --font-display:'Fraunces', Georgia, serif; --font-body:'Fraunces', Georgia, 'Noto Serif TC', serif;
+    border-radius:4px;
+  }
+  html[data-cards="preview"] .skin-leehzn h4{ font-style:italic; font-weight:400; font-size:30px; }
+  .skin-leehzn .sh-chrome{ font-family:'Fraunces',serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-leehzn .sh-chrome b{ font-style:italic; font-size:16px; color:var(--ink); }
+  .skin-leehzn .lz-wip{ margin-left:auto; font-style:italic; color:var(--acc); }
+  .skin-leehzn .lz-gloss{ display:flex; flex-wrap:wrap; gap:6px 22px; font-family:'Noto Sans TC',sans-serif; font-size:12.5px; line-height:1.55; color:var(--ink-soft); }
+  .skin-leehzn .lz-gloss b{ display:block; font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:20px; color:var(--acc); }
+
+  /* ---------- Zhuyin · 注音 ---------- */
+  .skin-zhuyin{ --acc:#c9432a; --tfont:'Noto Sans TC', 'Inter', sans-serif; }
+  html[data-theme="dark"] .skin-zhuyin{ --acc:#ff8f74; }
+  html[data-cards="preview"] .skin-zhuyin{
+    --acc:#c9432a; --bg-panel:#ffffff; --ink:#1f2a44; --ink-soft:#4b5670; --red:#c9432a; --teal:#1f2a44; --rule:#e3e6ee;
+    --font-display:'Noto Sans TC', 'Inter', sans-serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:14px;
+  }
+  html[data-cards="preview"] .skin-zhuyin h4{ font-size:24px; }
+  .skin-zhuyin .sh-chrome{ justify-content:space-between; font-family:'Inter','Noto Sans TC',sans-serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-zhuyin .sh-chrome b{ color:var(--ink); }
+  .skin-zhuyin .zy-logo{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--acc); color:#fff; font-size:13px; margin-right:4px; }
+  .skin-zhuyin .sh-sig{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skin-zhuyin .zy-t{ display:flex; align-items:center; gap:2px; font-family:'Noto Sans TC',sans-serif; font-size:30px; font-weight:700; color:var(--ink);
+    border:1.5px solid var(--acc); border-radius:8px; padding:4px 6px 4px 10px;
+    background-image:linear-gradient(var(--rule),var(--rule)),linear-gradient(var(--rule),var(--rule)); background-size:100% 1px,1px 100%; background-position:center; background-repeat:no-repeat; }
+  .skin-zhuyin .zy-t i{ font-style:normal; writing-mode:vertical-rl; font-size:12px; font-weight:600; color:var(--acc); line-height:1; letter-spacing:-.05em; }
+
 </style>
 </head>
 <body>
@@ -1106,7 +1294,7 @@
       <span class="i18n" data-lang="zh" style="display:none">教育科技</span>
     </h3>
     <!-- ============ CARLA SPOTLIGHT ============ -->
-    <div class="spotlight flagship" id="carla-model">
+    <div class="spotlight flagship skin skin-carla" id="carla-model"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><span class="st-bar"></span><span class="st-url">carla-sla.streamlit.app</span><span class="st-menu">Deploy&nbsp;&nbsp;⋮</span></div><div class="sh-sig"><div class="st-input">Pega aquí un texto en español…</div><div class="st-levels"><span>A1</span><span>A2</span><span class="on">B1</span><span>B2</span><span>C1</span><span>C2</span></div></div></div>
       <span class="flag"><span class="i18n" data-lang="en">flagship · new version</span><span class="i18n" data-lang="es" style="display:none">proyecto insignia · versión nueva</span><span class="i18n" data-lang="zh" style="display:none">代表作・全新版本</span></span>
       <h4>CARLA</h4>
       <div class="i18n" data-lang="en">
@@ -1132,7 +1320,7 @@
     </div>
     
     <!-- ============ CKJ-ESP SPOTLIGHT ============ -->
-    <div class="spotlight" id="ckj-esp" style="margin-top:26px;">
+    <div class="spotlight skin skin-ckj" id="ckj-esp" style="margin-top:26px;"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>CKJ-ESP</b><span>Diccionario · Visión y estructura · Sobre la autora</span><span class="ck-tg">◐ ◑ Aa</span></div><div class="sh-sig"><div class="ck-entry"><span class="ck-w">是</span><span class="ck-dot">·</span><span class="ck-w">이다</span><span class="ck-dot">·</span><span class="ck-w">です</span><span class="ck-gl">la cópula · 中文 · 한국어 · 日本語</span></div></div></div>
       <h4>CKJ-ESP</h4>
       <div class="i18n" data-lang="en">
         <p>CKJ-ESP is a Spanish-first, Pleco-style comparative dictionary connecting Mandarin (Taiwan), Korean, and Japanese, side by side, in Spanish: vocabulary, grammar, and writing systems, plus the connections a "one language at a time" course never draws. Ten articles live so far — the copula (是 / 이다 / です), keyboard layouts (注音, hangul, かな), how to actually read hangul and hiragana/katakana, and the 214 Kangxi radicals among them — sourced from TOCFL/MOEdict, KRDICT, and JMdict, with stroke order from Taiwan's Ministry of Education. Built as a static site — no server, no tracking, just text and structure.</p>
@@ -1164,7 +1352,7 @@
 
     <!-- ============ GRID: NAS + TONE STAMP ============ -->
     <div class="grid two" style="margin-top:26px;">
-      <div class="card">
+      <div class="card skin skin-gh" id="nas"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><span class="gh-repo">▤ Poln4 / <b>nas-project</b></span><span class="gh-pub">Public</span></div><div class="sh-sig"><span class="gh-file">☰ README.md</span></div></div>
         <h4>NAS Project</h4>
         <p class="i18n" data-lang="en">The answer to <a href="../games/nas.html">the name game</a>. A system built to acknowledge and respect diverse name structures and preferences — because most software still assumes everyone's name fits one Western template.</p>
         <p class="i18n" data-lang="es" style="display:none">La respuesta al <a href="../games/nas.html">juego de nombres</a>. Un sistema diseñado para reconocer y respetar la diversidad de estructuras y preferencias en los nombres de las personas, porque la mayoría del software todavía asume que todos los nombres encajan en un solo modelo occidental.</p>
@@ -1173,7 +1361,7 @@
         <div class="tagrow"><span class="tag">Python</span><span class="tag">Internationalization (i18n)</span><span class="tag">Data Modeling</span><span class="tag">Inclusive Design</span></div>
       </div>
       <!-- ============ TONE STAMP CARD ============ -->
-      <div class="card">
+      <div class="card skin skin-tone" id="tonestamp"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><div class="w-title"><span class="w-box">─</span><span class="w-name">印調 TONESTAMP.EXE</span><span class="w-btns"><i>_</i><i>▢</i><i>✕</i></span></div><div class="w-menu"><u>F</u>ile&nbsp;&nbsp;<u>E</u>dit&nbsp;&nbsp;<u>O</u>ptions&nbsp;&nbsp;<u>H</u>elp</div></div><div class="sh-sig"><span class="t1">媽</span><span class="t2">麻</span><span class="t3">馬</span><span class="t4">罵</span><span class="t5">嗎</span><small>mā · má · mǎ · mà · ma</small></div></div>
       <h4>
         <span class="i18n" data-lang="en">Tone Stamp</span>
         <span class="i18n" data-lang="es" style="display:none">Tone Stamp</span>
@@ -1197,7 +1385,7 @@
       <span class="i18n" data-lang="es" style="display:none">Para profes</span>
       <span class="i18n" data-lang="zh" style="display:none">給老師的工具</span>
     </h3>
-    <div class="card" id="perhora" style="margin-top:14px;">
+    <div class="card skin skin-perhora" id="perhora" style="margin-top:14px;"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>PerHora</b><span>✅ 🔁 📅 💰 🧾 🌙</span></div><div class="sh-sig"><div class="ph-week"><span class="d done">L<i>✓</i></span><span class="d done">M<i>✓</i></span><span class="d today">M<i>•</i></span><span class="d">J<i>•</i></span><span class="d">V<i>•</i></span><span class="d off">S</span><span class="d off">D</span></div></div></div>
       <h4>PerHora</h4>
       <p class="i18n" data-lang="en">"Your classes and pay, clear and calm." An iPhone app for anyone paid per class across several places: yoga and Pilates instructors, dance and music teachers, tutors, coaches, and teachers like me. Tap a class as done in a weekly view, set up recurring classes, and see monthly totals per studio, classroom, or private student: earned, received, owed, or paid in advance. Rates per class, hour, package, week, or month, in NT$, US$ or other currencies. Designed with ADHD in mind (low distraction, dark mode, high contrast, larger text), with no account, no ads, and no tracking: the data stays on the phone. In English, Traditional Chinese, and Latin American Spanish.</p>
       <p class="i18n" data-lang="es" style="display:none">«Tus clases y tus pagos, claros y en calma». Una app de iPhone para quien cobra por clase en varios lugares: instructoras de yoga y pilates, profes de danza y música, tutores, entrenadores y profes como yo. Marcas una clase como hecha en la vista semanal, programas clases recurrentes y ves los totales del mes por estudio, sala o estudiante particular: lo ganado, lo recibido, lo adeudado y lo pagado por adelantado. Tarifas por clase, hora, paquete, semana o mes, en NT$, US$ u otras monedas. Diseñada pensando en el TDAH (pocas distracciones, modo oscuro, alto contraste, letra más grande), sin cuenta, sin anuncios y sin rastreo: los datos se quedan en el teléfono. En inglés, chino tradicional y español latinoamericano.</p>
@@ -1212,7 +1400,7 @@
       <span class="i18n" data-lang="zh" style="display:none">醫療科技</span>
     </h3>
 
-    <div class="spotlight" id="zebraup">
+    <div class="spotlight skin skin-zebra" id="zebraup"><div class="skin-head" aria-hidden="true"><div class="zb-stripes"></div><div class="sh-chrome"><b>🦓 Zebras</b><span>ZebraUp · ZebraPace · Compare · Novedades</span></div><div class="sh-sig"><span class="zb-tag">Herramientas hechas por una zebra, para otras zebras.</span></div></div>
       <h4>ZebraUp</h4>
       <div class="i18n" data-lang="en">
         <p>ZebraUp is an mHealth app for people navigating rare or hard-to-diagnose conditions — the "zebras," in medical slang, that get overlooked while clinicians look for more common explanations. It helps patients walk into short consultations with concrete data instead of a blurred memory of symptoms: structured symptom tracking, a timeline they can hand to a new specialist, and language built around how patients actually describe what's happening to them, not just clinical checklists.</p>
@@ -1246,7 +1434,7 @@
     </div>
 
     <!-- ============ ZEBRAPACE CARD (projects + dreams compatible) ============ -->
-    <div class="card" style="margin-top:26px;">
+    <div class="card skin skin-zebra skin-zpace" id="zebrapace" style="margin-top:26px;"><div class="skin-head" aria-hidden="true"><div class="zb-stripes"></div><div class="sh-chrome"><b>🦓 ZebraPace</b><span>Zebras · App Store</span></div><div class="sh-sig"><div class="zp-batt"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><span>🥄 3 / 5</span></div></div></div>
       <h4>ZebraPace</h4>
       <div class="i18n" data-lang="en">
         <p>🦓 "The 1% Journey." A pacing-first energy and fitness tracker for people managing Ehlers-Danlos Syndromes, Post-Exertional Malaise, dysautonomia, and their comorbidities. Traditional fitness apps reward streaks and linear progress — which can actively harm chronic, cyclical conditions — so ZebraPace works the other way: a "spoon" battery that reflects real daily capacity, a gentle 1% growth rule instead of a push, and PEM-precaution alerts if you overdo it. Rest counts as a successful health intervention, not a broken streak.</p>
@@ -1304,7 +1492,7 @@
     </h3>
 
     <div class="grid two">
-      <div class="card" id="leehzn">
+      <div class="card skin skin-leehzn" id="leehzn"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>leehzn</b><span>ES · EN · 한국어 · 繁體中文 · 日本語</span><span class="lz-wip">en construcción · Taipei</span></div><div class="sh-sig"><div class="lz-gloss"><span><b>Yo</b>我<br>나는<br>私は</span><span><b>leo</b>讀<br>읽어요<br>読みます</span><span><b>un libro</b>一本書<br>책을<br>本を</span></div></div></div>
         <h4>leehzn</h4>
         <p class="i18n" data-lang="en">A graded Spanish-reading platform built specifically for Korean, Chinese, and Japanese speakers — contrastive grammar explained from each native language, levels calibrated with my own <a href="#carla-model">CARLA readability model</a>, real Latin American Spanish from day one. Now in beta testing, launching in Taiwan with Mandarin speakers first, with Korean and Japanese to follow.</p>
         <p class="i18n" data-lang="es" style="display:none">Una plataforma de lectura graduada de español construida específicamente para hablantes de coreano, chino y japonés: gramática contrastiva explicada desde cada lengua materna, niveles calibrados con mi propio <a href="#carla-model">modelo de lecturabilidad CARLA</a>, español latinoamericano real desde el primer día. Ahora en pruebas beta, con lanzamiento en Taiwán primero para hablantes de mandarín, y luego coreano y japonés.</p>
@@ -1312,7 +1500,7 @@
         <a class="link" href="https://leehzn.paulinavl.com">leehzn.paulinavl.com →</a>
         <div class="tagrow"><span class="tag i18n" data-lang="en">beta testing</span><span class="tag i18n" data-lang="es" style="display:none">pruebas beta</span><span class="tag i18n" data-lang="zh" style="display:none">測試階段</span><span class="tag">EdTech</span><span class="tag">Graded Reading</span><span class="tag">Contrastive Grammar</span><span class="tag">CARLA</span></div>
       </div>
-      <div class="card" id="zhuyin-app">
+      <div class="card skin skin-zhuyin" id="zhuyin-app"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b><span class="zy-logo">注</span> Zhuyin · 注音</b><span>Panel docente · 文A</span></div><div class="sh-sig"><span class="zy-t">媽<i>ㄇㄚ</i></span><span class="zy-t">國<i>ㄍㄨㄛˊ</i></span><span class="zy-t">你<i>ㄋㄧˇ</i></span><span class="zy-t">爸<i>ㄅㄚˋ</i></span></div></div>
         <h4>Zhuyin · 注音</h4>
         <p class="i18n" data-lang="en">A student app, built with the teachers at Chinese Tutor, that takes Spanish speakers from ㄅㄆㄇㄈ to TOCFL. Six zhuyin lessons compare each symbol with Spanish sounds; then comes vocabulary by TOCFL level, colored by tone — the <a href="#projects">Tone Stamp</a> idea — with zhuyin beside every character, plus stroke tracing that flags stroke-order and direction mistakes for the student's teacher. Now at its own home: Taiwanese Mandarin, traditional characters, no pinyin, a teacher panel, and iPhone and Android apps.</p>
         <p class="i18n" data-lang="es" style="display:none">Una app para estudiantes, desarrollada junto a las profesoras de Chinese Tutor, que lleva a hispanohablantes de ㄅㄆㄇㄈ al TOCFL. Seis lecciones de zhuyin comparan cada símbolo con los sonidos del español; después viene el vocabulario por nivel del TOCFL, coloreado por tono (la idea de <a href="#projects">Tone Stamp</a>) y con zhuyin junto a cada carácter, además de un trazado de caracteres que avisa al profesor los errores de orden y dirección de los trazos. Ahora tiene su propio sitio: mandarín de Taiwán, caracteres tradicionales, sin pinyin, panel docente y apps para iPhone y Android.</p>

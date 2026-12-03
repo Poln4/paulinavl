@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="en" data-cards="accent">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Paulina Valenzuela Lagos — Readability, NLP &amp; Spanish</title>
+<meta name="description" content="Paulina Valenzuela Lagos — computational linguist, Spanish instructor, and doctoral researcher building tools that measure and teach language.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paulinavl.com/story/">
+<meta property="og:title" content="Paulina Valenzuela Lagos — Readability, NLP &amp; Spanish">
+<meta property="og:description" content="Paulina Valenzuela Lagos — computational linguist, Spanish instructor, and doctoral researcher building tools that measure and teach language.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paulina Valenzuela Lagos — Readability, NLP &amp; Spanish">
+<meta name="twitter:description" content="Paulina Valenzuela Lagos — computational linguist, Spanish instructor, and doctoral researcher building tools that measure and teach language.">
+<link rel="canonical" href="https://paulinavl.com/story/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Paulina Valenzuela Lagos",
+  "alternateName": "范寶琳",
+  "url": "https://paulinavl.github.io/",
+  "jobTitle": "Computational Linguist and Spanish Instructor",
+  "description": "Ph.D. candidate in Digital Learning & Education at NTUST, building computational models of Spanish text readability and tools for language learners.",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "National Taiwan University of Science and Technology (NTUST)"
+  },
+  "knowsLanguage": ["es", "en", "zh", "ko"],
+  "sameAs": [
+    "https://github.com/Poln4",
+    "https://bsky.app/profile/paulinavl.bsky.social",
+    "https://ko-fi.com/H5A623H7L3",
+    "https://paulinavl.substack.com"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;600;700&family=Nunito:wght@400;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=VT323&family=Noto+Serif+TC:wght@600&family=Kalam:wght@700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FEFDFB;
+    --bg-panel:#F5F4EF;
+    --ink:#22241F;
+    --ink-soft:#5C5F55;
+    --red:#C23B2E;
+    --teal:#0E7F6F;
+    --gold:#C98A00;
+    --rule: rgba(34,36,31,0.14);
+    --font-display:'Kalam', cursive;
+    --font-body:'Source Serif 4', Georgia, serif;
+    --font-mono:'IBM Plex Mono', monospace;
+    --maxw: 780px;
+    --stroke-shadow: 1px 1px 0 rgba(0,0,0,0.04);
+  }
+  html[data-theme="dark"]{
+    --bg:#1D2620;
+    --bg-panel:#25322A;
+    --ink:#F3F0E4;
+    --ink-soft:#C6C2AC;
+    --red:#EA9280;
+    --teal:#8FE0C7;
+    --gold:#F0D27E;
+    --rule: rgba(243,240,228,0.18);
+    --font-display:'Caveat', cursive;
+    --stroke-shadow: 0 0 6px rgba(243,240,228,0.18);
+  }
+  html[data-lang="zh"]{ --font-display:'Noto Sans TC', var(--font-display); --font-body:'Noto Sans TC', var(--font-body); }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:18px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    transition:background .35s ease, color .35s ease;
+  }
+  html[data-theme="dark"] body{
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.03), transparent 45%),
+      radial-gradient(ellipse at 85% 60%, rgba(255,255,255,0.025), transparent 40%);
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:var(--red); text-decoration-thickness:1px; text-underline-offset:3px;}
+  a:hover{color:var(--teal);}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  /* One fixed stack: toggles, then the panel directly beneath them. The panel
+     used to be pinned at top:104px, a guess that collided with the controls. */
+  .hud{
+    position:fixed; top:16px; right:16px; z-index:60;
+    display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+    max-height:calc(100vh - 32px);
+    max-height:calc(100dvh - 32px);
+  }
+  .controls{ display:flex; flex-direction:column; gap:8px; align-items:flex-end; flex:none; }
+  .toggle-group{
+    display:flex; align-items:center; gap:0;
+    border:2px solid var(--ink); border-radius:24px;
+    font-family:var(--font-mono); font-size:12px; overflow:hidden;
+    background:var(--bg-panel);
+  }
+  .toggle-group button{
+    border:none; background:transparent; color:var(--ink-soft);
+    padding:7px 12px; cursor:pointer; font-family:var(--font-mono); font-size:12px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .toggle-group button.active{ background:var(--ink); color:var(--bg); }
+
+  .rail{
+    position:fixed; left:16px; top:0; bottom:0;
+    width:44px; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:14px; z-index:40;
+  }
+  .rail-stamp{
+    width:34px; height:34px; border-radius:50%;
+    border:1.5px dashed var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:11px; font-weight:600;
+    color:var(--ink-soft); background:transparent;
+    opacity:0.35; transform:scale(0.9) rotate(-6deg);
+    transition:opacity .35s ease, transform .35s ease, color .35s ease, border-color .35s ease;
+  }
+  .rail-stamp.active{
+    opacity:1; transform:scale(1) rotate(-6deg);
+    color:var(--red); border-color:var(--red); border-style:solid;
+  }
+  .rail-line{position:absolute; left:50%; top:8%; bottom:8%; width:1px; background:var(--rule); z-index:-1;}
+  @media (max-width: 900px){ .rail{display:none;} }
+
+  header.hero{padding:120px 0 60px; position:relative;}
+  .eyebrow{
+    font-family:var(--font-mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--teal); display:inline-block; padding:3px 9px; border:1px solid var(--teal);
+    border-radius:3px; margin-bottom:22px; transform:rotate(-1.2deg);
+  }
+  h1.title{
+    font-family:var(--font-display); font-weight:700; font-size:clamp(42px, 8vw, 68px);
+    line-height:1.05; margin:0 0 18px; letter-spacing:0.005em;
+    text-shadow:var(--stroke-shadow);
+  }
+  h1.title .accent{ color:var(--red); }
+  .tagline{ font-size:20px; color:var(--ink-soft); max-width:54ch; margin:0 0 30px; }
+
+  /* the other half of the name */
+  .name-sub-wrap{ margin:-8px 0 24px; }
+  .name-sub, .nas{
+    position:relative; display:inline-block;
+    font-family:'IBM Plex Mono','Noto Sans TC',monospace;
+    font-size:15px; color:var(--ink-soft);
+    border-bottom:1px dotted var(--ink-soft); cursor:help;
+  }
+  .nas{
+    letter-spacing:.02em; margin-left:.4em;
+    text-decoration:none; white-space:nowrap;
+  }
+  /* sized to its host: tiny against the display headline, legible next to the subtitle */
+  .title .nas{ font-size:0.30em; vertical-align:0.46em; margin-left:.22em; }
+  .name-sub-wrap .nas{ font-size:11.5px; vertical-align:0.12em; }
+  .nas:hover{ color:var(--teal); border-bottom-color:var(--teal); }
+  .name-sub::after, .nas::after{
+    content:attr(data-tip);
+    position:absolute; left:0; top:calc(100% + 9px);
+    background:var(--ink); color:var(--bg);
+    font-family:'IBM Plex Mono','Noto Sans TC',monospace;
+    font-size:11.5px; line-height:1.4; letter-spacing:.02em;
+    padding:6px 11px; border-radius:5px; white-space:nowrap;
+    opacity:0; pointer-events:none; z-index:5;
+    transform:translateY(-3px); transition:opacity .18s ease, transform .18s ease;
+  }
+  .name-sub::before{
+    content:''; position:absolute; left:14px; top:calc(100% + 4px);
+    border:5px solid transparent; border-bottom-color:var(--ink);
+    opacity:0; pointer-events:none; transition:opacity .18s ease;
+  }
+  /* the NAS legend is a sentence, not a label — let it wrap */
+  .nas::after{
+    white-space:normal; width:max-content; max-width:min(300px, 72vw);
+    font-size:11px; line-height:1.5;
+  }
+  /* A 300px bubble anchored mid-headline pushes narrow pages sideways, and
+     touch devices cannot hover anyway — the mark still links to the project. */
+  @media (max-width:560px){ .nas::after{ display:none; } }
+  .name-sub:hover::after, .name-sub:focus-visible::after,
+  .nas:hover::after, .nas:focus-visible::after{ opacity:1; transform:translateY(0); }
+  .name-sub:hover::before, .name-sub:focus-visible::before{ opacity:1; }
+  .hero-links{ display:flex; flex-wrap:wrap; gap:10px 16px; font-family:var(--font-mono); font-size:13.5px; }
+  .hero-links a{ text-decoration:none; border-bottom:1px solid var(--red); padding-bottom:1px; }
+
+  .stampcard{
+    margin-top:44px; border:1.5px dashed var(--ink-soft); border-radius:6px;
+    padding:16px 18px; font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft);
+    background:var(--bg-panel); display:flex; flex-wrap:wrap; gap:8px 22px;
+  }
+  .stampcard b{color:var(--ink); font-weight:600;}
+
+  section{ padding:54px 0; position:relative; }
+  section + section{ border-top:1.5px dashed var(--rule); }
+  .kicker{
+    font-family:var(--font-mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--red); margin:0 0 8px; display:flex; align-items:center; gap:10px;
+  }
+  .kicker .lvl{ border:1px solid var(--red); border-radius:3px; padding:1px 7px; color:var(--red); }
+  h2{ font-family:var(--font-display); font-weight:700; font-size:clamp(28px,4.4vw,38px); margin:0 0 20px; text-shadow:var(--stroke-shadow); }
+  h3{ font-family:var(--font-display); font-weight:700; font-size:23px; margin:26px 0 8px; }
+  p{ margin:0 0 16px; }
+  .lede{ font-size:19px; color:var(--ink-soft); }
+
+  mark{ background:transparent; color:inherit; position:relative; padding:0 2px; }
+  mark.gold{ box-shadow: inset 0 -0.42em 0 rgba(201,138,0,0.32); }
+  html[data-theme="dark"] mark.gold{ box-shadow: inset 0 -0.4em 0 rgba(240,210,126,0.28); }
+  mark.teal{ box-shadow: inset 0 -0.42em 0 rgba(14,127,111,0.22); }
+  html[data-theme="dark"] mark.teal{ box-shadow: inset 0 -0.4em 0 rgba(143,224,199,0.22); }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; margin-top:22px; }
+  @media(min-width:640px){ .grid.two{ grid-template-columns:1fr 1fr; } }
+
+  .card{
+    border:1.5px solid var(--rule); background:var(--bg-panel);
+    border-radius:8px; padding:20px 22px;
+  }
+  .card h4{ font-family:var(--font-display); font-size:20px; margin:0 0 6px; font-weight:700; }
+  .card p{ font-size:15.5px; color:var(--ink-soft); margin-bottom:8px; }
+  .card a.link{ font-family:var(--font-mono); font-size:12.5px; text-decoration:none; border-bottom:1px solid var(--red);}
+  .tagrow{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tag{
+    font-family:var(--font-mono); font-size:11px; color:var(--teal); border:1px solid var(--teal);
+    border-radius:20px; padding:2px 9px;
+  }
+
+  .spotlight{
+    margin-top:26px; border:2px solid var(--teal); border-radius:10px;
+    padding:24px 24px; background:var(--bg-panel);
+  }
+  .spotlight h4{ font-family:var(--font-display); font-size:24px; margin:0 0 10px; font-weight:700; color:var(--teal); }
+  .spotlight .link-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-family:var(--font-mono); font-size:13px; }
+
+  .nowstrip{ margin:30px 0 0; border:2px dashed var(--teal); border-radius:10px; padding:18px 22px; background:var(--bg-panel); }
+  .nowstrip .nowhead{ font-family:var(--font-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); margin:0 0 10px; }
+  .nowstrip ul{ margin:0; padding-left:1.1em; display:grid; gap:6px; }
+  .flag{ display:inline-block; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+    background:var(--teal); color:var(--bg); border-radius:20px; padding:2px 10px; margin:0 0 10px; }
+  .spotlight.flagship{ border-width:3px; box-shadow:6px 6px 0 var(--teal); }
+  .metric-row{ display:flex; flex-wrap:wrap; gap:26px; margin:26px 0 6px; }
+  .metric{ min-width:120px; }
+  .metric .num{ font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--red); line-height:1;}
+  .metric .lab{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); margin-top:4px; }
+
+  blockquote{
+    margin:22px 0; padding:2px 0 2px 20px; border-left:3px solid var(--gold);
+    font-family:var(--font-display); color:var(--ink-soft); font-size:21px; font-weight:700;
+  }
+
+  .skills-list{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .skills-list span{
+    font-family:var(--font-mono); font-size:12.5px; background:var(--bg-panel);
+    border-radius:4px; padding:4px 10px; color:var(--ink); border:1px solid var(--rule);
+  }
+
+  .ledger{
+    margin-top:22px; border:1.5px solid var(--rule); border-radius:8px;
+    max-height:360px; overflow-y:auto; background:var(--bg-panel);
+  }
+  .ledger-row{
+    display:grid; grid-template-columns:120px 1fr; gap:14px;
+    padding:11px 18px; border-bottom:1px dashed var(--rule); align-items:baseline;
+  }
+  .ledger-row:last-child{ border-bottom:none; }
+  .ledger-row .yr{ font-family:var(--font-mono); font-size:12px; color:var(--teal); }
+  .ledger-row .role{ font-size:15px; }
+  .ledger-row .role b{ font-weight:600; }
+  .ledger-note{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); margin-top:10px; }
+
+  .support-box{
+    border:2px solid var(--red); border-radius:10px; padding:26px 24px;
+    background:var(--bg-panel); margin-top:14px;
+  }
+  .support-actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+  .btn{
+    font-family:var(--font-mono); font-size:13.5px; text-decoration:none;
+    padding:10px 18px; border-radius:6px; border:1.5px solid var(--ink);
+    color:var(--ink); transition:all .2s ease; display:inline-block;
+  }
+  .btn.primary{ background:var(--red); border-color:var(--red); color:var(--bg); }
+  .btn.primary:hover{ opacity:.85; }
+  .btn:hover{ background:var(--ink); color:var(--bg); }
+
+  footer{ padding:60px 0 90px; font-family:var(--font-mono); font-size:13px; color:var(--ink-soft); }
+  footer .foot-links a{ margin-right:16px; }
+
+  .note{
+    font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); opacity:.85;
+    border-left:2px solid var(--rule); padding-left:10px; margin-top:18px;
+  }
+
+  /* nav menu */
+  .menu-btn{
+    display:flex; align-items:center; gap:7px;
+    border:2px solid var(--ink); border-radius:24px;
+    background:var(--bg-panel); color:var(--ink);
+    font-family:var(--font-mono); font-size:12px; cursor:pointer;
+    padding:7px 14px; transition:background .2s ease, color .2s ease;
+  }
+  .menu-btn:hover, .menu-btn[aria-expanded="true"]{ background:var(--ink); color:var(--bg); }
+  .nav-panel{
+    background:var(--bg-panel); border:2px solid var(--ink); border-radius:12px;
+    padding:8px; min-width:216px; display:none;
+    box-shadow:0 10px 34px rgba(0,0,0,0.16);
+    overflow-y:auto; min-height:0;   /* scroll rather than run off a short screen */
+  }
+  .nav-panel.open{ display:block; }
+  .nav-panel a{
+    display:flex; align-items:baseline; gap:11px; text-decoration:none;
+    font-family:var(--font-mono); font-size:13px; color:var(--ink);
+    padding:7px 10px; border-radius:7px; transition:background .15s ease, color .15s ease;
+  }
+  .nav-panel a:hover, .nav-panel a:focus-visible{ background:var(--ink); color:var(--bg); outline:none; }
+  .nav-panel a .lv{ color:var(--teal); min-width:22px; font-size:11px; }
+  .nav-panel a:hover .lv, .nav-panel a:focus-visible .lv{ color:var(--bg); }
+  /* Three stacked rows took 40% of a 390px screen and sat on the hero text.
+     Show only the menu button; opening it reveals the toggles too. */
+  @media (max-width: 700px){
+    .hud{ left:16px; }
+    .controls .toggle-group{ display:none; }
+    .controls.expanded .toggle-group{ display:flex; }
+    .nav-panel{ width:100%; min-width:0; }
+  }
+
+  /* photo pile — a board of snapshots, not a grid.
+     CSS columns keep each photo's own shape; rotation + a negative
+     bottom margin let them lean on each other. */
+  .gallery{
+    width:min(1120px, 92vw);
+    position:relative; left:50%; transform:translateX(-50%);
+    columns:4; column-gap:3px;
+    margin:36px 0 16px;
+  }
+  @media(max-width:1000px){ .gallery{ columns:3; } }
+  @media(max-width:700px){  .gallery{ columns:2; width:100%; left:auto; transform:none; } }
+
+  .gallery figure{
+    break-inside:avoid; -webkit-column-break-inside:avoid;
+    display:inline-block; width:100%;
+    margin:0 0 -6px; padding:7px 7px 3px;
+    background:var(--bg-panel);
+    border:1px solid var(--rule);
+    box-shadow:0 5px 15px rgba(0,0,0,.16);
+    transform:rotate(var(--r,0deg));
+    transition:transform .28s ease, box-shadow .28s ease;
+    position:relative; z-index:1;
+  }
+  html[data-theme="dark"] .gallery figure{ box-shadow:0 5px 18px rgba(0,0,0,.5); }
+  .gallery figure:nth-child(7n+1){ --r:-2.1deg; }
+  .gallery figure:nth-child(7n+2){ --r: 1.5deg; }
+  .gallery figure:nth-child(7n+3){ --r:-1.0deg; }
+  .gallery figure:nth-child(7n+4){ --r: 2.3deg; }
+  .gallery figure:nth-child(7n+5){ --r:-2.7deg; }
+  .gallery figure:nth-child(7n+6){ --r: 0.8deg; }
+  .gallery figure:nth-child(7n+7){ --r:-1.6deg; }
+  .gallery figure:hover, .gallery figure:focus-within{
+    transform:rotate(0deg) scale(1.05); z-index:30;
+    box-shadow:0 16px 36px rgba(0,0,0,.30);
+  }
+  .gallery img{ width:100%; height:auto; display:block; }
+  .gallery figcaption{
+    font-family:var(--font-display); font-weight:700;
+    font-size:13.5px; line-height:1.3; color:var(--ink-soft);
+    padding:6px 4px 2px; text-align:center;
+  }
+
+  /* name game */
+  .game{
+    border:2px solid var(--gold); border-radius:12px;
+    padding:24px 22px; background:var(--bg-panel); margin-top:24px;
+  }
+  .game-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft);
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+  .game-name{
+    font-family:var(--font-display); font-weight:700; text-align:center;
+    font-size:clamp(26px,5.4vw,40px); line-height:1.2; margin:20px 0 6px;
+    text-shadow:var(--stroke-shadow);
+  }
+  .game-origin{
+    font-family:var(--font-mono); font-size:12px; color:var(--teal);
+    text-align:center; margin:0 0 22px;
+  }
+  .game-q{ font-size:17px; text-align:center; margin:0 0 18px; }
+  .game-options{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .opt{
+    font-family:var(--font-mono); font-size:14px; padding:10px 18px;
+    border-radius:6px; border:1.5px solid var(--ink); background:transparent;
+    color:var(--ink); cursor:pointer; transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .opt:hover:not(:disabled){ background:var(--ink); color:var(--bg); }
+  .opt:disabled{ cursor:default; }
+  .opt.correct{ background:var(--teal); border-color:var(--teal); color:var(--bg); }
+  .opt.wrong{ background:var(--red); border-color:var(--red); color:var(--bg); }
+  .opt.muted{ opacity:.45; }
+  .game-why{
+    margin-top:20px; border-left:3px solid var(--gold); padding-left:14px;
+    font-size:15.5px; color:var(--ink-soft); display:none;
+  }
+  .game-why.show{ display:block; }
+  .game-why b{ color:var(--ink); font-weight:600; }
+  .game-actions{ margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .game-final{ text-align:center; padding:6px 0; }
+  .game-score{
+    font-family:var(--font-display); font-size:40px; font-weight:700;
+    color:var(--red); line-height:1.1;
+  }
+  .g-copy-note{ font-family:var(--font-mono); font-size:12px; color:var(--teal); margin-top:10px; }
+  .share-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:8px; }
+  .mastodon-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin-top:12px; }
+  .mastodon-input{
+    font-family:var(--font-mono); font-size:13px; padding:9px 12px;
+    border-radius:6px; border:1.5px solid var(--ink); background:var(--bg);
+    color:var(--ink); min-width:180px;
+  }
+  .mastodon-label{ font-family:var(--font-mono); font-size:11.5px; color:var(--ink-soft); width:100%; text-align:center; margin:10px 0 -2px; }
+
+  /* hero aspiration line */
+  .aspiration{
+    font-family:var(--font-body); font-size:18px; color:var(--ink);
+    margin:0 0 28px; max-width:56ch;
+  }
+  .aspiration b{ font-weight:600; }
+
+  /* reader's note — sits in the hero, tells first-minute visitors
+     what this site is and how to read it. The site can be a lot;
+     this earns the exploration by naming it. */
+  .reader-note{
+    margin:4px 0 26px;
+    padding:13px 18px 12px;
+    border-left:3px solid var(--teal);
+    background:var(--bg-panel);
+    border-radius:0 6px 6px 0;
+    font-family:var(--font-mono);
+    font-size:13.5px; line-height:1.6;
+    color:var(--ink); max-width:62ch;
+  }
+  .reader-note b{ color:var(--teal); font-weight:600; }
+  .reader-note .rn-link{
+    border:none; background:transparent; padding:0;
+    color:var(--red); font-family:inherit; font-size:inherit;
+    cursor:pointer; text-decoration:underline;
+    text-underline-offset:3px; text-decoration-thickness:1px;
+  }
+  .reader-note .rn-link:hover{ color:var(--teal); }
+  .reader-note .rn-link.active{ color:var(--teal); font-weight:600; }
+  @media (max-width:700px){ .reader-note{ font-size:12.5px; padding:11px 14px; } }
+
+  /* bridges between sections — a line of connective tissue, not just a rule */
+  .bridge{
+    font-family:var(--font-mono); font-size:13px; font-style:italic;
+    color:var(--teal); border-left:2px solid var(--teal);
+    padding-left:14px; margin:0 0 26px; max-width:60ch;
+  }
+
+  /* scroll-reveal: sections settle into place instead of just appearing */
+  section.reveal{ opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease; }
+  section.reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){ section.reveal{ opacity:1; transform:none; transition:none; } }
+
+  /* recruiter view: hidden by default, revealed only when the toggle is on */
+  .tldr{ display:none; }
+  html[data-mode="recruiter"] .tldr{
+    display:block; border:1.5px solid var(--teal); border-radius:8px;
+    padding:16px 18px 4px; background:var(--bg-panel); margin:0 0 20px;
+  }
+  .tldr b{ color:var(--teal); }
+  html[data-mode="recruiter"] section.collapsible > .story{ display:none; }
+  html[data-mode="recruiter"] section.collapsible.expanded > .story{ display:block; }
+  .story-toggle{ display:none; }
+  html[data-mode="recruiter"] .story-toggle{
+    display:inline-flex; align-items:center; gap:6px; margin:0 0 24px;
+    font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft);
+    background:transparent; border:1.5px dashed var(--ink-soft); border-radius:6px;
+    padding:6px 12px; cursor:pointer; transition:all .2s ease;
+  }
+  .story-toggle:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* reading widgets — small indie tools, not Amazon/Google, styled to match */
+  .reading-widgets{
+    display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start;
+    margin:0 0 20px;
+  }
+  .reading-badge{
+    display:flex; flex-direction:column; gap:4px;
+    border:1.5px dashed var(--ink-soft); border-radius:8px;
+    padding:12px 16px; text-decoration:none; min-width:160px;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .reading-badge:hover{ border-color:var(--teal); }
+  .reading-badge-label{ font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--ink); }
+  .reading-badge-sub{ font-family:var(--font-mono); font-size:11px; color:var(--ink-soft); }
+
+  /* ================= PROJECT SKINS =================
+     Each project box borrows the identity of the site it links to.
+     html[data-cards="preview"]  -> the box looks like a small preview of that site
+     html[data-cards="accent"]   -> the box keeps this page's marker/chalk look,
+                                    with the site's colour, title font and one signature detail */
+  .skin .skin-head{ display:none; }
+  html[data-cards] .skin .skin-head{ display:block; }
+  .sh-chrome{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; padding:9px 16px; font-size:12.5px; line-height:1.4; }
+  .sh-chrome b{ font-weight:700; }
+  .sh-sig{ padding:14px 16px 4px; }
+
+  /* ---- shared: preview mode ---- */
+  html[data-cards="preview"] .skin{
+    background:var(--bg-panel); color:var(--ink); font-family:var(--font-body);
+    border:1px solid var(--rule); overflow:hidden; box-shadow:none;
+  }
+  html[data-cards="preview"] .card.skin .skin-head{ margin:-20px -22px 14px; }
+  html[data-cards="preview"] .spotlight.skin .skin-head{ margin:-24px -24px 16px; }
+  html[data-cards="preview"] .skin h4{ font-family:var(--font-display); color:var(--ink); }
+  html[data-cards="preview"] .skin .tag{ color:var(--teal); border-color:var(--teal); }
+
+  /* ---- shared: accent mode ---- */
+  html[data-cards="accent"] .skin .sh-chrome{ display:none; }
+  html[data-cards="accent"] .skin .sh-sig{ padding:0; margin:0 0 12px; }
+  html[data-cards="accent"] .skin{ border-color:var(--acc); }
+  html[data-cards="accent"] .skin h4{ font-family:var(--tfont); color:var(--acc); }
+  html[data-cards="accent"] .skin .tag{ color:var(--acc); border-color:var(--acc); }
+  html[data-cards="accent"] .skin .flag{ background:var(--acc); }
+  html[data-cards="accent"] .spotlight.flagship.skin{ box-shadow:6px 6px 0 var(--acc); }
+
+  /* ---------- CARLA · Streamlit app ---------- */
+  .skin-carla{ --acc:#d93a35; --tfont:'Source Sans 3', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-carla{ --acc:#ff8a85; }
+  html[data-cards="preview"] .skin-carla{
+    --bg:#ffffff; --bg-panel:#ffffff; --ink:#31333f; --ink-soft:#555867; --red:#ff4b4b; --teal:#ff4b4b; --rule:#e6e6ea;
+    --font-display:'Source Sans 3', 'Noto Sans TC', sans-serif; --font-body:'Source Sans 3', 'Noto Sans TC', sans-serif;
+    border-radius:12px; box-shadow:0 2px 14px rgba(49,51,63,.12);
+  }
+  html[data-cards="preview"] .skin-carla h4{ font-size:34px; letter-spacing:-.01em; }
+  html[data-cards="preview"] .skin-carla .flag{ background:#ff4b4b; color:#fff; font-family:'Source Sans 3',sans-serif; }
+  html[data-cards="preview"] .skin-carla .btn.primary{ border-radius:8px; font-family:'Source Sans 3',sans-serif; }
+  .skin-carla .sh-chrome{ position:relative; justify-content:space-between; border-bottom:1px solid var(--rule); font-family:'Source Sans 3',sans-serif; color:#808495; padding-top:13px; }
+  .skin-carla .st-bar{ position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,#ff4b4b,#ffbd45); }
+  .skin-carla .st-input{ background:#f0f2f6; color:#808495; border-radius:8px; padding:12px 14px; font-family:'Source Sans 3',sans-serif; font-size:15px; margin-bottom:10px; }
+  html[data-theme="dark"][data-cards="accent"] .skin-carla .st-input{ background:rgba(255,255,255,.07); color:var(--ink-soft); }
+  .skin-carla .st-levels{ display:grid; grid-template-columns:repeat(6,1fr); gap:4px; font-family:'Source Sans 3',sans-serif; font-weight:700; font-size:13px; text-align:center; }
+  .skin-carla .st-levels span{ border:1.5px solid var(--acc); color:var(--acc); border-radius:6px; padding:3px 0; opacity:.55; }
+  .skin-carla .st-levels span.on{ background:var(--acc); color:#fff; opacity:1; }
+  html[data-cards="preview"] .skin-carla .st-levels span{ border-color:#ff4b4b; color:#ff4b4b; }
+  html[data-cards="preview"] .skin-carla .st-levels span.on{ background:#ff4b4b; color:#fff; }
+
+  /* ---------- CKJ-ESP · dark comparative dictionary ---------- */
+  .skin-ckj{ --acc:#157567; --tfont:'Noto Serif TC', Georgia, serif; }
+  html[data-theme="dark"] .skin-ckj{ --acc:#5fd6c0; }
+  html[data-cards="preview"] .skin-ckj{
+    --acc:#3cc5ad; --bg-panel:#12151c; --ink:#e9ecf2; --ink-soft:#aab2c3; --red:#3cc5ad; --teal:#3cc5ad; --rule:rgba(255,255,255,.12);
+    --font-display:'Noto Serif TC', Georgia, serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:10px;
+  }
+  html[data-cards="preview"] .skin-ckj p{ font-size:16px; }
+  .skin-ckj .sh-chrome{ border-bottom:1px solid var(--rule); color:var(--ink-soft); font-family:'Inter',sans-serif; }
+  .skin-ckj .sh-chrome b{ color:var(--ink); letter-spacing:.04em; }
+  .skin-ckj .ck-tg{ margin-left:auto; letter-spacing:.2em; }
+  .skin-ckj .ck-entry{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; border-left:3px solid var(--acc); padding:4px 0 4px 14px; }
+  .skin-ckj .ck-w{ font-family:'Noto Serif TC', serif; font-size:28px; font-weight:600; line-height:1.2; color:var(--ink); }
+  .skin-ckj .ck-dot{ color:var(--acc); font-size:22px; }
+  .skin-ckj .ck-gl{ flex-basis:100%; font-family:var(--font-mono); font-size:12px; color:var(--acc); letter-spacing:.04em; }
+
+  /* ---------- NAS Project · GitHub repo ---------- */
+  .skin-gh{ --acc:#0969da; --tfont:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-gh{ --acc:#4493f8; }
+  html[data-cards="preview"] .skin-gh{
+    --bg-panel:#ffffff; --ink:#1f2328; --ink-soft:#59636e; --red:#0969da; --teal:#0969da; --rule:#d0d7de;
+    --font-display:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif; --font-body:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+    border-radius:6px;
+  }
+  html[data-cards="preview"] .skin-gh h4{ font-weight:600; font-size:22px; padding-bottom:6px; border-bottom:1px solid var(--rule); }
+  .skin-gh .sh-chrome{ background:#f6f8fa; border-bottom:1px solid #d0d7de; color:#1f2328; font-family:-apple-system,'Segoe UI',sans-serif; font-size:14px; }
+  .skin-gh .gh-repo b{ font-weight:600; color:#0969da; }
+  .skin-gh .gh-repo{ color:#0969da; }
+  .skin-gh .gh-pub{ border:1px solid #d0d7de; border-radius:2em; padding:0 8px; font-size:12px; color:#59636e; }
+  .skin-gh .gh-file{ font-family:var(--font-mono); font-size:12.5px; color:var(--acc); }
+  html[data-cards="preview"] .skin-gh .gh-file{ color:#1f2328; font-weight:600; }
+
+  /* ---------- Tone Stamp · retro window ---------- */
+  .skin-tone{ --acc:#000080; --tfont:'VT323', 'Noto Sans TC', monospace; }
+  html[data-theme="dark"] .skin-tone{ --acc:#a8b8ff; }
+  html[data-cards="accent"] .skin-tone h4{ font-size:28px; }
+  html[data-cards="preview"] .skin-tone{
+    --bg-panel:#ffffff; --ink:#000000; --ink-soft:#222222; --red:#000080; --teal:#000080; --rule:#000;
+    --font-display:'VT323', monospace; --font-body:Arial, Helvetica, 'Noto Sans TC', sans-serif;
+    border:4px solid #c0c0c0; outline:1px solid #000; border-radius:0;
+  }
+  html[data-cards="preview"] .skin-tone h4{ font-size:30px; font-weight:400; }
+  html[data-cards="preview"] .skin-tone .tag{ background:#c0c0c0; color:#000; border:2px solid; border-color:#fff #808080 #808080 #fff; border-radius:0; font-family:Arial,sans-serif; }
+  html[data-cards="preview"] .skin-tone a.link{ color:#000080; border-bottom-color:#000080; }
+  .skin-tone .sh-chrome{ display:block; padding:0; }
+  .skin-tone .w-title{ display:flex; align-items:center; gap:6px; background:#000080; color:#fff; font-family:'VT323',monospace; font-size:20px; padding:1px 3px; }
+  .skin-tone .w-box{ background:#c0c0c0; color:#000; padding:0 5px; border:1px solid #fff; }
+  .skin-tone .w-name{ flex:1; text-align:center; letter-spacing:.06em; }
+  .skin-tone .w-btns i{ font-style:normal; background:#c0c0c0; color:#000; display:inline-block; width:20px; text-align:center; margin-left:2px; border:1px solid; border-color:#fff #808080 #808080 #fff; }
+  .skin-tone .w-menu{ font-family:Arial,sans-serif; font-size:13px; color:#000; padding:3px 10px; border-bottom:2px solid #000; background:#fff; }
+  .skin-tone .sh-sig{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; }
+  .skin-tone .sh-sig span{ font-family:'Noto Sans TC',sans-serif; font-size:34px; font-weight:700; line-height:1.1; }
+  .skin-tone .sh-sig small{ flex-basis:100%; font-family:'VT323',monospace; font-size:17px; color:var(--ink-soft); }
+  .skin-tone .t1{ color:#e30000; } .skin-tone .t2{ color:#02a31a; } .skin-tone .t3{ color:#1510f0; } .skin-tone .t4{ color:#8900bf; } .skin-tone .t5{ color:#777; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t1{ color:#ff7070; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t2{ color:#5be37d; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t3{ color:#8fb0ff; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t4{ color:#d690ff; }
+  html[data-theme="dark"][data-cards="accent"] .skin-tone .t5{ color:#aaa; }
+
+  /* ---------- PerHora · calm dark iPhone app ---------- */
+  .skin-perhora{ --acc:#2a8a75; --tfont:'Inter', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-perhora{ --acc:#8fd4c1; }
+  html[data-cards="preview"] .skin-perhora{
+    --acc:#8fd4c1; --bg-panel:#141c1b; --ink:#eef3f1; --ink-soft:#a9bab5; --red:#8fd4c1; --teal:#8fd4c1; --rule:rgba(255,255,255,.1);
+    --font-display:'Inter', 'Noto Sans TC', sans-serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:22px;
+  }
+  html[data-cards="preview"] .skin-perhora h4{ font-size:24px; font-weight:700; letter-spacing:-.01em; }
+  html[data-cards="preview"] .skin-perhora p{ font-size:15px; line-height:1.65; }
+  .skin-perhora .sh-chrome{ justify-content:space-between; font-family:'Inter',sans-serif; color:var(--ink-soft); padding-top:14px; }
+  .skin-perhora .sh-chrome b{ color:var(--ink); font-size:14px; }
+  .skin-perhora .ph-week{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; max-width:360px; }
+  .skin-perhora .d{ display:flex; flex-direction:column; align-items:center; gap:3px; font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--ink-soft); }
+  .skin-perhora .d i{ font-style:normal; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; border:1.5px solid var(--acc); color:var(--acc); font-size:13px; }
+  .skin-perhora .d.done i{ background:var(--acc); color:var(--bg-panel); }
+  html[data-cards="accent"] .skin-perhora .d.done i{ color:var(--bg); }
+  .skin-perhora .d.today{ color:var(--ink); }
+  .skin-perhora .d.today i{ box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 35%, transparent); }
+  .skin-perhora .d.off i{ visibility:hidden; }
+
+  /* ---------- Zebras · ZebraUp + ZebraPace ---------- */
+  .skin-zebra{ --acc:#0f8f87; --tfont:'Nunito', 'Noto Sans TC', sans-serif; }
+  html[data-theme="dark"] .skin-zebra{ --acc:#5fe0d4; }
+  html[data-cards="preview"] .skin-zebra{
+    --acc:#0f9d94; --bg-panel:#ffffff; --ink:#1d1d1f; --ink-soft:#4a4a4f; --red:#0f8f87; --teal:#0f8f87; --rule:#e5e5ea;
+    --font-display:'Nunito', 'Noto Sans TC', sans-serif; --font-body:'Nunito', 'Noto Sans TC', sans-serif;
+    border-radius:22px;
+  }
+  html[data-cards="preview"] .skin-zebra h4{ font-weight:800; font-size:26px; }
+  html[data-cards="preview"] .skin-zebra .tag{ border-radius:999px; }
+  .skin-zebra .zb-stripes{ height:14px; background:repeating-linear-gradient(110deg,#151515 0 12px,#ffffff 12px 24px); }
+  html[data-cards="accent"] .skin-zebra .zb-stripes{ height:10px; border-radius:6px; margin-bottom:12px; }
+  .skin-zebra .sh-chrome{ font-family:'Nunito',sans-serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-zebra .sh-chrome b{ color:var(--ink); font-size:15px; }
+  .skin-zebra .zb-tag{ font-family:'Nunito',sans-serif; font-weight:700; color:var(--acc); }
+  .skin-zpace .zp-batt{ display:flex; align-items:center; gap:4px; }
+  .skin-zpace .zp-batt i{ width:30px; height:16px; border:2px solid var(--acc); border-radius:4px; }
+  .skin-zpace .zp-batt i.f{ background:var(--acc); }
+  .skin-zpace .zp-batt span{ margin-left:8px; font-family:'Nunito',sans-serif; font-weight:700; font-size:14px; color:var(--acc); }
+
+  /* ---------- leehzn · warm cream, interlinear gloss ---------- */
+  .skin-leehzn{ --acc:#a64b26; --tfont:'Fraunces', Georgia, 'Noto Serif TC', serif; }
+  html[data-theme="dark"] .skin-leehzn{ --acc:#f2a37f; }
+  html[data-cards="accent"] .skin-leehzn h4{ font-style:italic; font-size:24px; }
+  html[data-cards="preview"] .skin-leehzn{
+    --acc:#a64b26; --bg-panel:#f8f3ee; --ink:#2b231d; --ink-soft:#6a5c50; --red:#a64b26; --teal:#a64b26; --rule:#e5d9cc;
+    --font-display:'Fraunces', Georgia, serif; --font-body:'Fraunces', Georgia, 'Noto Serif TC', serif;
+    border-radius:4px;
+  }
+  html[data-cards="preview"] .skin-leehzn h4{ font-style:italic; font-weight:400; font-size:30px; }
+  .skin-leehzn .sh-chrome{ font-family:'Fraunces',serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-leehzn .sh-chrome b{ font-style:italic; font-size:16px; color:var(--ink); }
+  .skin-leehzn .lz-wip{ margin-left:auto; font-style:italic; color:var(--acc); }
+  .skin-leehzn .lz-gloss{ display:flex; flex-wrap:wrap; gap:6px 22px; font-family:'Noto Sans TC',sans-serif; font-size:12.5px; line-height:1.55; color:var(--ink-soft); }
+  .skin-leehzn .lz-gloss b{ display:block; font-family:'Fraunces',serif; font-style:italic; font-weight:600; font-size:20px; color:var(--acc); }
+
+  /* ---------- Zhuyin · 注音 ---------- */
+  .skin-zhuyin{ --acc:#c9432a; --tfont:'Noto Sans TC', 'Inter', sans-serif; }
+  html[data-theme="dark"] .skin-zhuyin{ --acc:#ff8f74; }
+  html[data-cards="preview"] .skin-zhuyin{
+    --acc:#c9432a; --bg-panel:#ffffff; --ink:#1f2a44; --ink-soft:#4b5670; --red:#c9432a; --teal:#1f2a44; --rule:#e3e6ee;
+    --font-display:'Noto Sans TC', 'Inter', sans-serif; --font-body:'Inter', 'Noto Sans TC', sans-serif;
+    border-radius:14px;
+  }
+  html[data-cards="preview"] .skin-zhuyin h4{ font-size:24px; }
+  .skin-zhuyin .sh-chrome{ justify-content:space-between; font-family:'Inter','Noto Sans TC',sans-serif; color:var(--ink-soft); border-bottom:1px solid var(--rule); }
+  .skin-zhuyin .sh-chrome b{ color:var(--ink); }
+  .skin-zhuyin .zy-logo{ display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:var(--acc); color:#fff; font-size:13px; margin-right:4px; }
+  .skin-zhuyin .sh-sig{ display:flex; flex-wrap:wrap; gap:10px; }
+  .skin-zhuyin .zy-t{ display:flex; align-items:center; gap:2px; font-family:'Noto Sans TC',sans-serif; font-size:30px; font-weight:700; color:var(--ink);
+    border:1.5px solid var(--acc); border-radius:8px; padding:4px 6px 4px 10px;
+    background-image:linear-gradient(var(--rule),var(--rule)),linear-gradient(var(--rule),var(--rule)); background-size:100% 1px,1px 100%; background-position:center; background-repeat:no-repeat; }
+  .skin-zhuyin .zy-t i{ font-style:normal; writing-mode:vertical-rl; font-size:12px; font-weight:600; color:var(--acc); line-height:1; letter-spacing:-.05em; }
+
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="controls">
+    <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-panel">
+      <span aria-hidden="true">☰</span>
+      <span class="i18n" data-lang="en">menu</span>
+      <span class="i18n" data-lang="es" style="display:none">menú</span>
+      <span class="i18n" data-lang="zh" style="display:none">選單</span>
+    </button>
+    <div class="toggle-group" role="group" aria-label="Theme">
+      <button id="btn-light" type="button">☀ <span class="i18n" data-lang="en">marker</span><span class="i18n" data-lang="es" style="display:none">marcador</span><span class="i18n" data-lang="zh" style="display:none">麥克筆</span></button>
+      <button id="btn-dark" type="button">● <span class="i18n" data-lang="en">chalk</span><span class="i18n" data-lang="es" style="display:none">tiza</span><span class="i18n" data-lang="zh" style="display:none">粉筆</span></button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Language">
+      <button id="btn-en" type="button">EN</button>
+      <button id="btn-es" type="button">ES</button>
+      <button id="btn-zh" type="button">中</button>
+    </div>
+    <div class="toggle-group" role="group" aria-label="Reading mode">
+      <button id="btn-story" type="button">
+        <span class="i18n" data-lang="en">full story</span>
+        <span class="i18n" data-lang="es" style="display:none">historia completa</span>
+        <span class="i18n" data-lang="zh" style="display:none">完整故事</span>
+      </button>
+      <button id="btn-recruiter" type="button">
+        <span class="i18n" data-lang="en">recruiter view</span>
+        <span class="i18n" data-lang="es" style="display:none">vista para reclutadores</span>
+        <span class="i18n" data-lang="zh" style="display:none">人資檢視</span>
+      </button>
+    </div>
+  </div>
+
+  <nav id="nav-panel" class="nav-panel" aria-label="Sections">
+    <a href="#origins"><span class="lv">A1</span><span class="i18n" data-lang="en">About me</span><span class="i18n" data-lang="es" style="display:none">Sobre mí</span><span class="i18n" data-lang="zh" style="display:none">關於我</span></a>
+    <a href="#teaching"><span class="lv">A2</span><span class="i18n" data-lang="en">Teaching</span><span class="i18n" data-lang="es" style="display:none">Docencia</span><span class="i18n" data-lang="zh" style="display:none">教學</span></a>
+    <a href="#reading"><span class="lv">—</span><span class="i18n" data-lang="en">Reading</span><span class="i18n" data-lang="es" style="display:none">Lectura</span><span class="i18n" data-lang="zh" style="display:none">閱讀</span></a>
+    <a href="#research"><span class="lv">B1</span><span class="i18n" data-lang="en">Research</span><span class="i18n" data-lang="es" style="display:none">Investigación</span><span class="i18n" data-lang="zh" style="display:none">研究</span></a>
+    <a href="#game"><span class="lv">▶</span><span class="i18n" data-lang="en">Name game</span><span class="i18n" data-lang="es" style="display:none">Juego de nombres</span><span class="i18n" data-lang="zh" style="display:none">名字小遊戲</span></a>
+    <a href="../games.html"><span class="lv">▶▶</span><span class="i18n" data-lang="en">All games</span><span class="i18n" data-lang="es" style="display:none">Todos los juegos</span><span class="i18n" data-lang="zh" style="display:none">所有遊戲</span></a>
+    <a href="#projects"><span class="lv">B2</span><span class="i18n" data-lang="en">Projects</span><span class="i18n" data-lang="es" style="display:none">Proyectos</span><span class="i18n" data-lang="zh" style="display:none">專案</span></a>
+    <a href="#dreams"><span class="lv">β</span><span class="i18n" data-lang="en">In progress</span><span class="i18n" data-lang="es" style="display:none">En desarrollo</span><span class="i18n" data-lang="zh" style="display:none">開發中</span></a>
+    <a href="#skills"><span class="lv">—</span><span class="i18n" data-lang="en">Toolkit</span><span class="i18n" data-lang="es" style="display:none">Herramientas</span><span class="i18n" data-lang="zh" style="display:none">技能工具</span></a>
+    <a href="#journey"><span class="lv">C1</span><span class="i18n" data-lang="en">The honest part</span><span class="i18n" data-lang="es" style="display:none">La parte honesta</span><span class="i18n" data-lang="zh" style="display:none">誠實的部分</span></a>
+    <a href="#support"><span class="lv">C2</span><span class="i18n" data-lang="en">Work with me</span><span class="i18n" data-lang="es" style="display:none">Trabaja conmigo</span><span class="i18n" data-lang="zh" style="display:none">與我合作</span></a>
+  </nav>
+</div>
+
+<div class="rail" aria-hidden="true">
+  <div class="rail-line"></div>
+  <div class="rail-stamp" data-target="origins">A1</div>
+  <div class="rail-stamp" data-target="teaching">A2</div>
+  <div class="rail-stamp" data-target="research">B1</div>
+  <div class="rail-stamp" data-target="projects">B2</div>
+  <div class="rail-stamp" data-target="journey">C1</div>
+  <div class="rail-stamp" data-target="support">C2</div>
+</div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">
+      <span class="i18n" data-lang="en">reading level: variable, on purpose</span>
+      <span class="i18n" data-lang="es" style="display:none">nivel de lectura: variable, a propósito</span>
+      <span class="i18n" data-lang="zh" style="display:none">閱讀難度:刻意保持不固定</span>
+    </span>
+    <h1 class="title">
+      <span class="i18n" data-lang="en">Paulina Valenzuela<br><span class="accent">Lagos</span><a class="nas" href="#game" data-tip="NAS notation — N: the given name I go by · (n.): a name that exists here but is omitted · S: the surname I go by · s: my second surname">(N.(n.)S.s.)</a></span>
+      <span class="i18n" data-lang="es" style="display:none">Paulina Valenzuela<br><span class="accent">Lagos</span><a class="nas" href="#game" data-tip="Notación NAS: N es el nombre por el que me llaman · (n.) es un nombre que existe aquí pero se omite · S es el apellido que uso · s es mi segundo apellido">(N.(n.)S.s.)</a></span>
+      <span class="i18n" data-lang="zh" style="display:none">范<span class="accent">寶琳</span><a class="nas" href="#game" data-tip="NAS 記法 —— S:我慣用的姓,寫在前 · N-:我的名,由兩個字組成的單一單位">(S.N-)</a></span>
+    </h1>
+    <p class="name-sub-wrap">
+      <span class="i18n" data-lang="en"><span class="name-sub" tabindex="0" data-tip="Name in Chinese characters">范寶琳</span><a class="nas" href="#game" data-tip="NAS notation — S: the surname I go by, written first · N-: my given name, a single unit of two characters">(S.N-)</a></span>
+      <span class="i18n" data-lang="es" style="display:none"><span class="name-sub" tabindex="0" data-tip="Nombre en caracteres chinos">范寶琳</span><a class="nas" href="#game" data-tip="Notación NAS: S es el apellido que uso, escrito primero · N- es mi nombre de pila, una sola unidad de dos caracteres">(S.N-)</a></span>
+      <span class="i18n" data-lang="zh" style="display:none"><span class="name-sub" tabindex="0" data-tip="羅馬字母拼寫的姓名">Paulina Andrea Valenzuela Lagos</span><a class="nas" href="#game" data-tip="NAS 記法 —— N:我慣用的名 · n:存在但不用於稱呼的名 · S:我慣用的姓 · s:我的第二個姓氏">(N.n.S.s.)</a></span>
+    </p>
+    <p class="tagline">
+      <span class="i18n" data-lang="en"><b>Solo engineer</b>, computational linguist, Spanish instructor. I build the tools that decide how hard a text feels, and teach the humans reading it. No team, no lab budget: everything on this page was designed, coded, tested, and shipped by one person. Me.</span>
+      <span class="i18n" data-lang="es" style="display:none"><b>Ingeniera en solitario</b>, lingüista computacional y profesora de español. Construyo las herramientas que deciden qué tan difícil se siente un texto y enseño a quienes lo leen. Sin equipo ni presupuesto de laboratorio: todo en esta página fue diseñado, programado, probado y publicado por una sola persona. Yo.</span>
+      <span class="i18n" data-lang="zh" style="display:none"><b>獨立開發者</b>、計算語言學家、西班牙語教師。我打造用來判斷文本難度的工具,也教導閱讀這些文本的人。沒有團隊、沒有實驗室預算——這頁面上的一切,從設計、寫碼、測試到上線,都由一個人獨立完成:就是我。</span>
+    </p>
+    <div class="reader-note" role="note">
+      <span class="i18n" data-lang="en">
+        <b>Two ways to read this.</b>
+        <button type="button" class="rn-link" data-mode="recruiter">Recruiter view</button> is a 3-minute skim of what I do;
+        <button type="button" class="rn-link" data-mode="story">the full story</button> takes about 20 minutes and covers why.
+        Switch anytime from the top-right — or the ☰ menu on mobile.
+      </span>
+      <span class="i18n" data-lang="es" style="display:none">
+        <b>Dos formas de leer esto.</b>
+        La <button type="button" class="rn-link" data-mode="recruiter">vista para reclutadores</button> es un vistazo de 3 minutos a lo que hago;
+        <button type="button" class="rn-link" data-mode="story">la historia completa</button> toma unos 20 minutos y explica el porqué.
+        Puedes cambiar cuando quieras desde arriba a la derecha — o desde el menú ☰ en el celular.
+      </span>
+      <span class="i18n" data-lang="zh" style="display:none">
+        <b>兩種閱讀方式。</b>
+        <button type="button" class="rn-link" data-mode="recruiter">人資檢視</button>是 3 分鐘的快覽,只看我做什麼;
+        <button type="button" class="rn-link" data-mode="story">完整故事</button>約 20 分鐘,說明我為什麼在做這些事。
+        右上角隨時可以切換——手機請點 ☰ 選單。
+      </span>
+    </div>
+    <p class="aspiration">
+      <span class="i18n" data-lang="en">Where I'm headed: <b><mark class="teal">EdTech and health tech</mark></b> — language-learning tools that adapt to the reader, and patient-facing tools that make hard-to-see conditions legible. Academia stays firmly on the table; the teacher part never leaves.</span>
+      <span class="i18n" data-lang="es" style="display:none">Hacia dónde voy: <b><mark class="teal">tecnología educativa y tecnología en salud</mark></b>: herramientas de aprendizaje de idiomas que se adaptan a quien lee, y herramientas para pacientes que hacen legibles las condiciones difíciles de ver. La academia sigue firmemente sobre la mesa; lo de profesora no se va nunca.</span>
+      <span class="i18n" data-lang="zh" style="display:none">我的方向:<b><mark class="teal">教育科技與醫療科技</mark></b>——打造能因應讀者調整的語言學習工具,以及讓難以被看見的疾病變得「可讀」的病患端工具。學術這條路仍穩穩在選項之中;而「老師」這個身分,從未離開。</span>
+    </p>
+    <div class="hero-links">
+      <a href="mailto:paoo.ss@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/paulina-valenzuela-lagos">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-1635-7823">ORCID</a>
+      <a href="https://github.com/Poln4">GitHub</a>
+      <a href="../Paulina_Valenzuela_Lagos_CV.pdf" download>
+        <span class="i18n" data-lang="en">Download CV ↓</span>
+        <span class="i18n" data-lang="es" style="display:none">Descargar CV ↓</span>
+        <span class="i18n" data-lang="zh" style="display:none">下載履歷 ↓</span>
+      </a>
+      <a href="../resume_version_a.html">
+        <span class="i18n" data-lang="en">Résumé (NLP/AI) →</span>
+        <span class="i18n" data-lang="es" style="display:none">Currículum (PLN/IA) →</span>
+        <span class="i18n" data-lang="zh" style="display:none">履歷(NLP/AI)→</span>
+      </a>
+      <a href="../resume_version_b.html">
+        <span class="i18n" data-lang="en">Résumé (EdTech) →</span>
+        <span class="i18n" data-lang="es" style="display:none">Currículum (EdTech) →</span>
+        <span class="i18n" data-lang="zh" style="display:none">履歷(EdTech)→</span>
+      </a>
+      <a href="#support">
+        <span class="i18n" data-lang="en">Support my work →</span>
+        <span class="i18n" data-lang="es" style="display:none">Apoya mi trabajo →</span>
+        <span class="i18n" data-lang="zh" style="display:none">支持我的研究 →</span>
+      </a>
+    </div>
+    <div class="stampcard">
+      <span><b><span class="i18n" data-lang="en">Field:</span><span class="i18n" data-lang="es" style="display:none">Área:</span><span class="i18n" data-lang="zh" style="display:none">領域:</span></b>
+        <span class="i18n" data-lang="en">NLP × applied linguistics × language pedagogy</span>
+        <span class="i18n" data-lang="es" style="display:none">PLN × lingüística aplicada × pedagogía del lenguaje</span>
+        <span class="i18n" data-lang="zh" style="display:none">自然語言處理 × 應用語言學 × 語言教學法</span>
+      </span>
+      <span><b><span class="i18n" data-lang="en">Base:</span><span class="i18n" data-lang="es" style="display:none">Base:</span><span class="i18n" data-lang="zh" style="display:none">所在地:</span></b> Taipei, Taiwan</span>
+      <span><b><span class="i18n" data-lang="en">Status:</span><span class="i18n" data-lang="es" style="display:none">Estado:</span><span class="i18n" data-lang="zh" style="display:none">身份:</span></b>
+        <span class="i18n" data-lang="en">Ph.D. candidate, Digital Learning &amp; Education, NTUST</span>
+        <span class="i18n" data-lang="es" style="display:none">Candidata a doctora, Aprendizaje Digital y Educación, NTUST</span>
+        <span class="i18n" data-lang="zh" style="display:none">台灣科技大學數位學習與教育研究所博士候選人</span>
+      </span>
+    </div>
+  </header>
+
+  <aside class="nowstrip" aria-label="Latest">
+    <p class="nowhead"><span class="i18n" data-lang="en">Now · December 2026</span><span class="i18n" data-lang="es" style="display:none">Ahora · diciembre 2026</span><span class="i18n" data-lang="zh" style="display:none">近況・2026年12月</span></p>
+    <ul class="i18n" data-lang="en">
+      <li><b>Sydney:</b> presenting my sole-author poster at NeurIPS 2026 · LatinX in AI on December 7. <a href="/lxai/">Results and the post-paper update →</a></li>
+      <li><b>CARLA</b> has a new version: paste a Spanish text, get its CEFR level. <a href="#carla-model">Read more</a> · <a href="https://carla-sla.streamlit.app">open it →</a></li>
+      <li><b>Zebras:</b> ZebraUp and ZebraPace are now on the iPhone App Store, together at <a href="https://zebras.paulinavl.com">zebras.paulinavl.com</a>.</li>
+      <li><b>Zhuyin · 注音</b>, zhuyin with real words, for Spanish speakers: <a href="https://zhuyin101.paulinavl.com">zhuyin101.paulinavl.com</a>.</li>
+      <li><b>PerHora</b>, an iPhone app for teachers paid per class, is coming soon: <a href="https://perhora.paulinavl.com">perhora.paulinavl.com</a>.</li>
+    </ul>
+    <ul class="i18n" data-lang="es" style="display:none">
+      <li><b>Sídney:</b> presento mi póster (autora única) en NeurIPS 2026 · LatinX in AI el 7 de diciembre. <a href="/lxai/">Resultados y la actualización posterior →</a></li>
+      <li><b>CARLA</b> tiene versión nueva: pega un texto en español y obtén su nivel MCER. <a href="#carla-model">Más información</a> · <a href="https://carla-sla.streamlit.app">ábrela →</a></li>
+      <li><b>Zebras:</b> ZebraUp y ZebraPace ya están en el App Store de iPhone, juntas en <a href="https://zebras.paulinavl.com">zebras.paulinavl.com</a>.</li>
+      <li><b>Zhuyin · 注音</b>, zhuyin con palabras reales, para hispanohablantes: <a href="https://zhuyin101.paulinavl.com">zhuyin101.paulinavl.com</a>.</li>
+      <li><b>PerHora</b>, una app de iPhone para profes que cobran por clase, llega muy pronto: <a href="https://perhora.paulinavl.com">perhora.paulinavl.com</a>.</li>
+    </ul>
+    <ul class="i18n" data-lang="zh" style="display:none">
+      <li><b>雪梨:</b>12月7日在 NeurIPS 2026 · LatinX in AI 發表我的單一作者海報論文。<a href="/lxai/">研究結果與論文後續更新 →</a></li>
+      <li><b>CARLA</b> 推出新版本:貼上西語文本,即可取得 CEFR 等級。<a href="#carla-model">了解更多</a> · <a href="https://carla-sla.streamlit.app">立即使用 →</a></li>
+      <li><b>Zebras:</b>ZebraUp 與 ZebraPace 已在 iPhone App Store 上架,一起收錄在 <a href="https://zebras.paulinavl.com">zebras.paulinavl.com</a>。</li>
+      <li><b>Zhuyin · 注音</b>:用真實詞彙學注音,專為西語母語者設計:<a href="https://zhuyin101.paulinavl.com">zhuyin101.paulinavl.com</a>。</li>
+      <li><b>PerHora</b>:為按堂計酬老師設計的 iPhone App,即將推出:<a href="https://perhora.paulinavl.com">perhora.paulinavl.com</a>。</li>
+    </ul>
+  </aside>
+
+  <section id="origins" class="reveal collapsible">
+    <p class="kicker"><span class="lvl">A1</span>
+      <span class="i18n" data-lang="en">origins</span>
+      <span class="i18n" data-lang="es" style="display:none">orígenes</span>
+      <span class="i18n" data-lang="zh" style="display:none">起源</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">Where this started</span>
+      <span class="i18n" data-lang="es" style="display:none">Dónde empezó todo</span>
+      <span class="i18n" data-lang="zh" style="display:none">一切的起點</span>
+    </h2>
+
+    <div class="tldr">
+      <p class="i18n" data-lang="en">First-generation college graduate. B.A. in Letters (linguistics &amp; Hispanic literature), Pontifical Catholic University of Chile — first published paper in 2019. B.Ed. in Secondary Education on a government Teacher's Vocation Scholarship, plus a year teaching in the U.S. (Union College, NY).</p>
+      <p class="i18n" data-lang="es" style="display:none">Licenciatura en Letras (mención en lingüística y literatura hispánica), Pontificia Universidad Católica de Chile (primer paper publicado en 2019). Licenciatura en Educación Media con Beca Vocación de Profesor del gobierno de Chile, más un año de docencia en EE.UU. (Union College, NY).</p>
+      <p class="i18n" data-lang="zh" style="display:none">家族中第一位大學生。西班牙語文學與語言學學士,智利天主教大學——2019年發表首篇論文。以智利政府「教師志業獎學金」取得中等教育學士學位,並在美國Union College任教一年。</p>
+    </div>
+    <button type="button" class="story-toggle" data-target="origins"></button>
+
+    <div class="story">
+    <div class="i18n" data-lang="en">
+      <p class="lede">I'm part of the first generation in my family to go to university (except for my aunt Nery). With a lot of interest, and no small amount of difficulty, I earned a Licenciate in Letters, with a mention in linguistics and Hispanic literature, at the Pontifical Catholic University of Chile (PUC). My parents always said education was the one inheritance they could give me. That stuck.</p>
+      <p>I'd always been interested in Japanese, Chinese, and Korean culture, so I took the chance to minor in Asian Studies and join the Study Club Asia. That's where I made my first close friendships with people from Hong Kong, Taipei, Tokyo, Incheon, and elsewhere.</p>
+      <p>Making the most of those opportunities, I co-organized an international seminar on Korean studies, placed 4th in a national essay on Korea, and (funding the trip myself with a part-time job) spent a summer studying Korean at Seoul National University.</p>
+      <p>Learning Korean was deeply satisfying and opened up new interests and dreams for me. Sadly, I haven't been able to keep advancing my Korean since, but it's a dream I haven't given up on.</p>
+      <p>My undergraduate thesis grew out of a small moment: my Asian friends became <a href="#teaching">my first students</a>. And among the many questions they asked, like why <a href="#research">Spanish articles</a> (<em>el, la, un, una…</em>) were so hard to get right, I often didn't have a satisfying answer. So I researched it. The result, "Uso y adquisición de artículos en español como segunda lengua," was published in <em>Logos: Revista de Lingüística, Filosofía y Literatura</em> in 2019, co-written with my advisor, Dra. Gloria Toledo. I finished the underlying research while recovering from a car accident, which taught me early on that research is one of the few things that travels well through a hard year.</p>
+      <p>A second degree, in Educación Media (secondary education), came with a Teacher's Vocation Scholarship from the Chilean government, while I also completed a Diploma in Teaching Spanish as a Foreign Language on a scholarship as the diploma's teaching assistant. After that, a year at Union College in New York as a language assistant was where I first started <a href="#dreams">experimenting with technology</a> (VR included) in the language classroom.</p>
+    </div>
+    <div class="i18n" data-lang="es" style="display:none">
+      <p class="lede">Soy parte de la primera generación de mi familia en ir a la universidad (excepto por mi tía Nery). Con gran interés y dificultad saqué la Licenciatura en Letras, mención en lingüística y literatura hispánica, en la Pontificia Universidad Católica de Chile (PUC). Mis padres siempre dijeron que la educación era la única herencia que podían darme. Eso se quedó conmigo.</p>
+      <p>Siempre tuve interés en las culturas de Japón, China y Corea, por lo que aprovecheé de sacar un minor en Estudios Asiáticos, y a ser parte del Study Club Asia. Allí conocí a mis grandes primeras amistades de Hong-Kong, Taipei, Tokio, Incheon, entre otros. </p> 
+      <p>Aprovechando las oportunidades, puede co-organizar un seminario internacional de estudios coreanos, obtener el 4º lugar en un ensayo nacional sobre Corea, y (financiando el viaje con un trabajo de medio tiempo) pasar un verano estudiando coreano en la Universidad Nacional de Seúl. </p>
+      <p>Aprender coreano fue muy satisfactorio y me abrió nuevos intereses y sueños. Tristemente no he podido avanzar en mi nivel de coreano, pero es un sueño al que no renuncio.</p>
+      <p>Mi tesis de pregrado nació de un momento pequeño: mis amigos asiáticos fueron <a href="#teaching">mis primeros alumnos</a>. Y entre preguntas y preguntas, como por qué <a href="#research">los artículos en español</a> (<em>el, la, un, una…</em>) eran tan difíciles, muchas veces yo no tenía una respuesta satisfactoria. Así que investigué. El resultado, <mark class="gold">"Uso y adquisición de artículos en español como segunda lengua"</mark>, se publicó en <em>Logos: Revista de Lingüística, Filosofía y Literatura</em> en 2019, junto a mi profesora guía, la Dra. Gloria Toledo. Terminé esa investigación mientras me recuperaba de un accidente automovilístico, lo que me enseñó temprano que la investigación es de las pocas cosas que acompañan bien un año difícil.</p>
+      <p>Una segunda licenciatura, en Educación Media (o secundaria), vino con una Beca Vocación de Profesor del gobierno de Chile mientras sacaba el Diplomado de Enseñanza de Español como Lengua Extrajera con una beca como asistente del diplomado. Después, un año en Union College, en Nueva York, como asistente de idioma, fue donde empecé a <a href="#dreams">experimentar con tecnología</a> (incluyendo VR) en la sala de clases.</p>
+    </div>
+    <div class="i18n" data-lang="zh" style="display:none">
+      <p class="lede">我是家族裡第一代大學生之一(我的姑姑Nery例外)。憑著濃厚的興趣,也歷經不少困難,我在智利天主教大學(PUC)取得了西班牙語文學與語言學學士學位。父母常說,教育是他們唯一能留給我的財富,這句話一直影響著我。</p>
+      <p>我一直對日本、中國與韓國的文化很感興趣,因此把握機會輔修亞洲研究,並加入了Study Club Asia。我在那裡結識了人生中第一批深厚的友誼,朋友來自香港、台北、東京、仁川等地。</p>
+      <p>把握這些機會,我協助籌辦了一場國際韓國研究研討會、以一篇關於韓國的文章獲得全國徵文第四名,並靠打工存錢,自費在首爾大學度過一個暑假學習韓語。</p>
+      <p>學習韓語帶給我很大的滿足感,也為我打開了新的興趣與夢想。可惜的是,我後來一直沒能繼續提升韓語程度,但這仍是一個我不曾放棄的夢想。</p>
+      <p>我的大學畢業論文源自一個很小的契機:我的亞洲朋友們成了<a href="#teaching">我最早的學生</a>。在他們接連不斷的提問中,例如為什麼<a href="#research">西班牙語冠詞</a>(el、la、un、una…)這麼難掌握,我常常答不出令人滿意的答案。於是我開始研究這個問題。研究成果〈西班牙語冠詞作為第二語言的使用與習得〉於2019年發表於《Logos: Revista de Lingüística, Filosofía y Literatura》,與指導教授Gloria Toledo博士合著。我是在一場車禍恢復期間完成這項研究的,這讓我很早就明白:研究是少數能陪你撐過艱難一年的事物之一。</p>
+      <p>第二個學位,中等教育學位(Educación Media),是靠智利政府的「教師志業獎學金」取得的;同時,我也以西班牙語作為外語教學文憑課程助教獎學金,完成了「西班牙語作為外語教學文憑」。之後,在紐約Union College擔任語言助教一年,也是在那時開始<a href="#dreams">嘗試在課堂中運用科技</a>(包括VR)。</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="teaching" class="reveal collapsible">
+    <p class="bridge i18n" data-lang="en">That teacher's-vocation scholarship didn't end at graduation — it turned into eighteen classrooms across three countries.</p>
+    <p class="bridge i18n" data-lang="es" style="display:none">Esa beca de vocación de profesor no terminó con la titulación. Se convirtió en dieciocho salas de clases en tres países.</p>
+    <p class="bridge i18n" data-lang="zh" style="display:none">那筆教師志業獎學金並沒有隨畢業而結束——它變成了橫跨三個國家、共十八個教學職位的經歷。</p>
+    <p class="kicker"><span class="lvl">A2</span>
+      <span class="i18n" data-lang="en">teaching</span>
+      <span class="i18n" data-lang="es" style="display:none">docencia</span>
+      <span class="i18n" data-lang="zh" style="display:none">教學</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">One classroom at a time</span>
+      <span class="i18n" data-lang="es" style="display:none">Un salón de clases a la vez</span>
+      <span class="i18n" data-lang="zh" style="display:none">一間教室,一次一堂課</span>
+    </h2>
+    <p class="lede i18n" data-lang="en">Before "researcher" was on the business card, "teacher" was — and still is. Spanish, English, kids, adults, DELE candidates, exchange students, mining engineers learning survival Spanish: I've taught most of it, across three countries.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Antes de que "investigadora" apareciera en la tarjeta de presentación, ya decía "profesora", y todavía lo dice. Español, inglés, niños, adultos, candidatos al DELE, estudiantes de intercambio, ingenieros de minería aprendiendo español de supervivencia: he enseñado casi de todo, en tres países.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">在「研究者」這個頭銜出現之前,「老師」就已經在我的履歷上了——現在也還是。西班牙語、英語、兒童、成人、DELE考生、交換學生、學西班牙語求生用語的礦業工程師:我幾乎教過所有類型的學生,足跡橫跨三個國家。</p>
+
+    <div class="tldr">
+      <p class="i18n" data-lang="en">18 teaching roles across Chile, the U.S., and Taiwan (2015–present): K-12, adult education, DELE exam prep, corporate language training, and an EMI Teaching Assistantship at NTUST (Best Tutor award, 2021).</p>
+      <p class="i18n" data-lang="es" style="display:none">18 puestos de docencia en Chile, EE.UU. y Taiwán (2015–presente): K-12, educación de adultos, preparación DELE, formación corporativa de idiomas, y ayudantía EMI en la NTUST (premio Best Tutor, 2021).</p>
+      <p class="i18n" data-lang="zh" style="display:none">2015年至今,在智利、美國與台灣共擔任18個教學職位:K-12、成人教育、DELE考試準備、企業語言培訓,以及台灣科技大學EMI教學助理(2021年獲頒Best Tutor獎)。</p>
+    </div>
+
+    <div class="tagrow">
+      <span class="tag">K-12</span><span class="tag">Adult Education</span><span class="tag">DELE Prep</span>
+      <span class="tag">EMI</span><span class="tag">Curriculum Design</span><span class="tag">EdTech (VR / ChatGPT)</span>
+      <span class="tag">Corporate Language Training</span>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-row"><span class="yr">2015</span><span class="role"><b>Middlebury College Chile</b> — Spanish Teacher (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2016</span><span class="role"><b>Intercoined Chile</b> — Spanish Teacher (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2016</span><span class="role"><b>Colegio Los Nogales</b> — Language &amp; Communication, 11th grade (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2017</span><span class="role"><b>CEE El Golf</b> — Academic Assistant &amp; Spanish Teacher, SIELE support (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2017</span><span class="role"><b>Bridge Language Group</b> — Spanish Teacher (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2017</span><span class="role"><b>University of the Andes</b> — Spanish Teacher, exchange students (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2017–18</span><span class="role"><b>Union College</b> — Spanish Language Assistant (Schenectady, NY)</span></div>
+      <div class="ledger-row"><span class="yr">2018</span><span class="role"><b>Liceo Carmela Carvajal de Prat</b> — Spanish Teacher, 7th–10th grade (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2018</span><span class="role"><b>PUC</b> — Spanish Teacher, Haitian immigrant program (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2018–19</span><span class="role"><b>CEE El Golf</b> — Spanish Teacher, Japanese mining-sector learners (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2019</span><span class="role"><b>Saint George College</b> — Spanish Teacher, 10th–12th grade (Santiago)</span></div>
+      <div class="ledger-row"><span class="yr">2019–20</span><span class="role"><b>MingZhi Junior High School</b> — English Tutor (Taipei)</span></div>
+      <div class="ledger-row"><span class="yr">2019–21</span><span class="role"><b>Freelance</b> — Private Spanish Teacher (Taipei)</span></div>
+      <div class="ledger-row"><span class="yr">2021</span><span class="role"><b>NTUST</b> — EMI Teaching Assistant · won <b>Best Tutor</b> award</span></div>
+      <div class="ledger-row"><span class="yr">2021–24</span><span class="role"><b>Lion and Lion</b> — Spanish &amp; English Teacher, DELE B1/B2 prep (Taipei)</span></div>
+      <div class="ledger-row"><span class="yr">2023</span><span class="role"><b>Lifelong Learning Center</b> — English Storyteller (New Taipei)</span></div>
+      <div class="ledger-row"><span class="yr">2023–</span><span class="role"><b>Gram Cram School</b> — English Teacher, grades 1–6 (New Taipei)</span></div>
+      <div class="ledger-row"><span class="yr">2024–26</span><span class="role"><b>NTUST</b> — Teaching Assistant, Applied Foreign Languages; helped bring ChatGPT into a Reading &amp; Writing classroom</span></div>
+    </div>
+    <p class="ledger-note i18n" data-lang="en">scroll for the full ledger — it's long on purpose</p>
+    <p class="ledger-note i18n" data-lang="es" style="display:none">desplázate para ver la lista completa: es larga a propósito</p>
+    <p class="ledger-note i18n" data-lang="zh" style="display:none">捲動查看完整教學經歷——刻意保留完整清單</p>
+
+    <button type="button" class="story-toggle" data-target="teaching"></button>
+
+    <div class="story">
+    <h3>
+      <span class="i18n" data-lang="en">Off the page</span>
+      <span class="i18n" data-lang="es" style="display:none">Fuera del papel</span>
+      <span class="i18n" data-lang="zh" style="display:none">紙上之外</span>
+    </h3>
+    <p class="i18n" data-lang="en">Teaching was never only classrooms — though it was often those, in Chile and in Taiwan. It was also a post office in Santiago, where Japanese engineers hunted vocabulary through the stamp displays, and, for a few years, a soccer pitch and a basketball court.</p>
+    <p class="i18n" data-lang="es" style="display:none">Enseñar nunca fue solo salas de clases, aunque muchas veces lo fue, en Chile y en Taiwán. También fue un correo en Santiago, donde ingenieros japoneses buscaban vocabulario entre los sellos, y, por unos años, una cancha de fútbol y una de básquetbol.</p>
+    <p class="i18n" data-lang="zh" style="display:none">教學從來不只發生在教室裡——儘管它經常如此,在智利,也在台灣。它也曾發生在聖地牙哥的一間郵局裡,一群日本工程師在郵票展示櫃之間尋找生詞;而有幾年,它還發生在足球場與籃球場上。</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="../images/teaching-spanish-reader.jpg" alt="Paulina pointing at a Spanish graded reader projected on a screen" loading="lazy" width="1100" height="825">
+        <figcaption>
+          <span class="i18n" data-lang="en">Teaching from a Spanish graded reader</span>
+          <span class="i18n" data-lang="es" style="display:none">Enseñando con una lectura graduada en español</span>
+          <span class="i18n" data-lang="zh" style="display:none">用西班牙語分級讀本上課</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/picture-books-classroom.jpg" alt="Paulina laying out English picture books on a desk with students" loading="lazy" width="824" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Picture books, Taipei classroom</span>
+          <span class="i18n" data-lang="es" style="display:none">Libros ilustrados, aula en Taipéi</span>
+          <span class="i18n" data-lang="zh" style="display:none">繪本課,台北教室</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/spanish-graded-readers.jpg" alt="A shelf of Spanish graded readers" loading="lazy" width="1100" height="825">
+        <figcaption>
+          <span class="i18n" data-lang="en">The graded readers, on a shelf</span>
+          <span class="i18n" data-lang="es" style="display:none">Las lecturas graduadas, en un estante</span>
+          <span class="i18n" data-lang="zh" style="display:none">書架上的分級讀本</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/haitian-program-chile.jpg" alt="Paulina with a student from the Haitian immigrant Spanish programme, who is holding his certificate" loading="lazy" width="825" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Spanish for Haitian immigrants · PUC, Santiago</span>
+          <span class="i18n" data-lang="es" style="display:none">Español para inmigrantes haitianos · PUC, Santiago</span>
+          <span class="i18n" data-lang="zh" style="display:none">為海地移民開設的西語課・智利天主教大學</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/lexicultural-stamps.jpg" alt="A student photographing a display panel of Japanese stamps at a post office in Santiago" loading="lazy" width="825" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Lexicultural class at the post office · Santiago</span>
+          <span class="i18n" data-lang="es" style="display:none">Clase lexicultural en el correo · Santiago</span>
+          <span class="i18n" data-lang="zh" style="display:none">郵局裡的語言文化課・聖地牙哥</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/lexicultural-outing.jpg" alt="Two Japanese students examining stamp display panels at a post office in Santiago" loading="lazy" width="825" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Japanese students on a lexicultural outing</span>
+          <span class="i18n" data-lang="es" style="display:none">Estudiantes japoneses en una salida lexicultural</span>
+          <span class="i18n" data-lang="zh" style="display:none">日本學生的語言文化踏查</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/conference-talk.jpg" alt="Paulina presenting her research on reading illustrated books" loading="lazy" width="726" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Presenting the illustrated-books study</span>
+          <span class="i18n" data-lang="es" style="display:none">Presentando el estudio sobre libros ilustrados</span>
+          <span class="i18n" data-lang="zh" style="display:none">發表繪本閱讀研究</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/ntust-afl-team.jpg" alt="Paulina with colleagues beside large AFL letters at NTUST" loading="lazy" width="1100" height="825">
+        <figcaption>
+          <span class="i18n" data-lang="en">Applied Foreign Languages, NTUST</span>
+          <span class="i18n" data-lang="es" style="display:none">Lenguas Extranjeras Aplicadas, NTUST</span>
+          <span class="i18n" data-lang="zh" style="display:none">應用外語系,台科大</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/coaching-soccer.jpg" alt="Paulina coaching a huddle of young soccer players" loading="lazy" width="1100" height="733">
+        <figcaption>
+          <span class="i18n" data-lang="en">Coaching soccer · FCBase Taiwan</span>
+          <span class="i18n" data-lang="es" style="display:none">Entrenando fútbol · FCBase Taiwan</span>
+          <span class="i18n" data-lang="zh" style="display:none">足球教練・FCBase Taiwan</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/soccer-medal.jpg" alt="Paulina in a coaching shirt holding a medal and trophy on a pitch" loading="lazy" width="825" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Second place — coaching season, Taipei</span>
+          <span class="i18n" data-lang="es" style="display:none">Segundo lugar, temporada como entrenadora, Taipéi</span>
+          <span class="i18n" data-lang="zh" style="display:none">亞軍——執教球季,台北</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/coaching-basketball.jpg" alt="Paulina running a basketball drill with a young player" loading="lazy" width="733" height="1100">
+        <figcaption>
+          <span class="i18n" data-lang="en">Basketball drills · Glory Days Sports</span>
+          <span class="i18n" data-lang="es" style="display:none">Entrenamiento de básquetbol · Glory Days Sports</span>
+          <span class="i18n" data-lang="zh" style="display:none">籃球訓練・Glory Days Sports</span>
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="../images/glory-days-sports.jpg" alt="Paulina on court at a youth basketball league event" loading="lazy" width="1100" height="733">
+        <figcaption>
+          <span class="i18n" data-lang="en">Youth basketball league, Taipei</span>
+          <span class="i18n" data-lang="es" style="display:none">Liga juvenil de básquetbol, Taipéi</span>
+          <span class="i18n" data-lang="zh" style="display:none">青少年籃球聯賽,台北</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="note i18n" data-lang="en">Children’s faces are blurred on purpose. Consent matters more than a good photograph.</p>
+    <p class="note i18n" data-lang="es" style="display:none">Los rostros de los niños están difuminados a propósito. El consentimiento importa más que una buena fotografía.</p>
+    <p class="note i18n" data-lang="zh" style="display:none">照片中孩子的臉部是刻意模糊處理的。取得同意,比拍到一張好照片更重要。</p>
+    </div>
+  </section>
+
+  <section id="reading" class="reveal">
+    <p class="kicker"><span class="lvl">—</span>
+      <span class="i18n" data-lang="en">reading</span>
+      <span class="i18n" data-lang="es" style="display:none">lectura</span>
+      <span class="i18n" data-lang="zh" style="display:none">閱讀</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">What I'm reading and writing</span>
+      <span class="i18n" data-lang="es" style="display:none">Qué estoy leyendo y escribiendo</span>
+      <span class="i18n" data-lang="zh" style="display:none">我在閱讀與寫作的內容</span>
+    </h2>
+    <p class="lede i18n" data-lang="en">A quick detour before the research gets technical: these are my reading profiles, on tools built by independent creators, not Amazon or Google. No sponsorship here, check them out if you're curious, it's genuine interest.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Un pequeño desvío antes de que la investigación se ponga técnica: estos son mis perfiles de lectura, en herramientas construidas por creadores independientes, no Amazon ni Google. Nada de esto es patrocinado, échales un vistazo si tienes curiosidad, es puro interés genuino.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">在研究內容變得技術性之前,先來一段小插曲:這些是我的閱讀個人頁面,使用的是獨立開發者打造的工具,不是Amazon或Google。這裡沒有任何贊助關係,有興趣的話歡迎看看,純粹是真誠的興趣。</p>
+
+    <div class="reading-widgets">
+      <a class="reading-badge" href="https://hardcover.app/@paulinavl" target="_blank" rel="noopener">
+        <span class="reading-badge-label">Hardcover</span>
+        <span class="reading-badge-sub i18n" data-lang="en">profile ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="es" style="display:none">perfil ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="zh" style="display:none">個人頁面 ↗</span>
+      </a>
+      <a class="reading-badge" href="https://app.thestorygraph.com/profile/paulinavl" target="_blank" rel="noopener">
+        <span class="reading-badge-label">StoryGraph</span>
+        <span class="reading-badge-sub i18n" data-lang="en">profile ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="es" style="display:none">perfil ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="zh" style="display:none">個人頁面 ↗</span>
+      </a>
+    </div>
+    <a class="reading-badge" href="https://paulinavl.substack.com" target="_blank" rel="noopener">
+        <span class="reading-badge-label">Substack</span>
+        <span class="reading-badge-sub i18n" data-lang="en">newsletter ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="es" style="display:none">boletín ↗</span>
+        <span class="reading-badge-sub i18n" data-lang="zh" style="display:none">電子報 ↗</span>
+      </a>
+    </div>
+
+    <!-- Responsive Substack Embed -->
+    <div style="margin-top:20px; width:100%; max-width:480px; min-height:320px;">
+      <iframe src="https://paulinavl.substack.com/embed" style="width:100%; height:320px; border:0; background:transparent;" frameborder="0" scrolling="no"></iframe>
+    </div>
+  </section>
+
+  <section id="research" class="reveal collapsible">
+    <p class="bridge i18n" data-lang="en">Thousands of students later, one question kept resurfacing: why do some texts feel so much harder than others? That question became a dissertation.</p>
+    <p class="bridge i18n" data-lang="es" style="display:none">Después de miles de estudiantes, una pregunta seguía apareciendo: ¿por qué algunos textos se sienten mucho más difíciles que otros? Esa pregunta se convirtió en una tesis doctoral.</p>
+    <p class="bridge i18n" data-lang="zh" style="display:none">教過數千名學生之後,一個問題不斷浮現:為什麼有些文本讀起來就是比較難?這個問題,後來變成了一篇博士論文。</p>
+    <p class="kicker"><span class="lvl">B1</span>
+      <span class="i18n" data-lang="en">research</span>
+      <span class="i18n" data-lang="es" style="display:none">investigación</span>
+      <span class="i18n" data-lang="zh" style="display:none">研究</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">What "readability" means in my hands</span>
+      <span class="i18n" data-lang="es" style="display:none">Qué significa "lecturabilidad" en mis manos</span>
+      <span class="i18n" data-lang="zh" style="display:none">「可讀性」在我手中的意義</span>
+    </h2>
+
+    <div class="tldr">
+      <p class="i18n" data-lang="en">Ph.D. candidate, Digital Learning &amp; Education, NTUST. Dissertation builds a Spanish readability model (238 linguistic features, ~0.96 QWK, ~87% accuracy on 822 CEFR-labelled texts) and validates it against real learner perception. M.A. thesis (2020–2022) compared graded readers vs. authentic texts. Accepted at NeurIPS 2026 (LatinX in AI, Sydney). Presented at 4 other international venues; 1 publication, 1 in revision, 2 more queued.</p>
+      <p class="i18n" data-lang="es" style="display:none">Candidata a doctora, Aprendizaje Digital y Educación, NTUST. La tesis construye un modelo de lecturabilidad en español (238 características lingüísticas, ~0.96 QWK, ~87% de precisión en 822 textos etiquetados según el MCER) y lo valida frente a la percepción real de aprendices. La tesis de maestría (2020–2022) comparó lecturas graduadas con textos auténticos. Aceptada en NeurIPS 2026 (LatinX in AI, Sídney). Presentada en otras 4 sedes internacionales; 1 publicación, 1 en revisión, 2 más en cola.</p>
+      <p class="i18n" data-lang="zh" style="display:none">台灣科技大學數位學習與教育研究所博士候選人。博士論文建立了一套西班牙語可讀性模型(238項語言特徵,QWK約0.96,對822篇CEFR分級文本的分類準確率約87%),並以真實學習者感受加以驗證。碩士論文(2020–2022)比較分級讀本與真實文本。獲NeurIPS 2026接受(LatinX in AI,雪梨)。另曾於4個國際場合發表;1篇已刊登、1篇修訂中、另有2篇排隊中。</p>
+    </div>
+
+    <div class="tagrow">
+      <span class="tag">NLP</span><span class="tag">Readability Modeling</span><span class="tag">Transformers (BERT / BERTIN)</span>
+      <span class="tag">Feature Engineering</span><span class="tag">CatBoost</span><span class="tag">Corpus Linguistics</span>
+      <span class="tag">Statistical Modeling</span><span class="tag">Mixed-Methods Research</span><span class="tag">Python</span><span class="tag">R</span>
+    </div>
+
+    <button type="button" class="story-toggle" data-target="research"></button>
+
+    <div class="story">
+    <div class="i18n" data-lang="en">
+      <p class="lede">My doctoral dissertation, <em>"Assessing Text Readability in Spanish as a Foreign Language: Computational Modelling and Human Judgment,"</em> is a two-study pipeline: build a model that grades Spanish text difficulty as reliably as a trained rater, then check whether real learners actually experience difficulty the way the model predicts.</p>
+      <h3>Study 1 — a hybrid readability model</h3>
+      <p>A specialized, CEFR-labelled corpus (graded readers and DELE exam passages) feeds a pipeline of 238 linguistic features across six families — lexical, syntactic, cohesion, traditional, morphological, vocabulary — extracted in part with three original tools, <strong>SpanishMorphAnalyzer</strong>, <strong>SpanishComplexityAnalyzer</strong>, and <strong>VocabFeatureExtractor</strong>. Linguistic feature-based models are compared head-to-head against transformer-based models (BETO, MarIA, BERTIN).</p>
+      <p>I also included six feature-selection methods voting on what actually matters, with collinearity pruning deliberately moved to <em>after</em> the tournament rather than before it. That said, the method wasn't more effective than L2 Synthesis feature selection.</p>
+    </div>
+    <div class="i18n" data-lang="es" style="display:none">
+      <p class="lede">Mi tesis doctoral, <em>"Assessing Text Readability in Spanish as a Foreign Language: Computational Modelling and Human Judgment,"</em> es un proceso de dos estudios: construir un modelo que clasifique la dificultad de textos en español con la fiabilidad de un evaluador entrenado, y luego comprobar si los aprendices realmente experimentan esa dificultad como el modelo la predice.</p>
+      <h3>Estudio 1: un modelo híbrido de lecturabilidad</h3>
+      <p>Un corpus especializado, etiquetado según el MCER (lecturas graduadas y textos del examen DELE), alimenta un proceso de 238 características lingüísticas en seis familias (léxicas, sintácticas, de cohesión, tradicionales, morfológicas y de vocabulario), extraídas en parte con tres herramientas propias, <strong>SpanishMorphAnalyzer</strong>, <strong>SpanishComplexityAnalyzer</strong> y <strong>VocabFeatureExtractor</strong>. Los modelos basados en características lingüísticas se comparan directamente con modelos basados en transformers (BETO, MarIA, BERTIN).</p>
+      <p>Además, incluí seis métodos de selección de variables votando qué realmente importa, con la poda de colinealidad movida deliberadamente a después del torneo, no antes. Sin embargo, el método no fue más efectivo que L2 Synthesis feature selection.</p>
+    </div>
+    <div class="i18n" data-lang="zh" style="display:none">
+      <p class="lede">我的博士論文《評估西班牙語作為外語的文本可讀性:電腦運算模型與人類判斷》分為兩個研究階段:先建立一個能像訓練有素的評分者一樣準確判斷西班牙語文本難度的模型,再驗證學習者實際感受到的難度是否與模型預測相符。</p>
+      <h3>研究一——混合式可讀性模型</h3>
+      <p>一個依CEFR分級標註的專門語料庫(分級讀本與DELE考試文章),輸入一套涵蓋六大類、共238項語言特徵的分析流程——詞彙、句法、銜接、傳統指標、構詞與詞彙難度——部分特徵由我自行開發的三項工具 <strong>SpanishMorphAnalyzer</strong>、<strong>SpanishComplexityAnalyzer</strong> 與 <strong>VocabFeatureExtractor</strong> 擷取。以語言特徵為基礎的模型與以Transformer為基礎的模型(BETO、MarIA、BERTIN)進行直接比較。</p>
+      <p>此外,我還納入了六種特徵篩選方法共同「投票」決定哪些特徵真正重要,並刻意將共線性修剪步驟安排在錦標賽之後,而非之前。不過,這個方法的效果並沒有優於L2 Synthesis特徵篩選法。</p>
+    </div>
+    </div>
+
+    <div class="metric-row">
+      <div class="metric"><div class="num">~0.96</div><div class="lab i18n" data-lang="en">QWK · BERTIN + CatBoost hybrid</div><div class="lab i18n" data-lang="es" style="display:none">QWK · combinación BERTIN + CatBoost</div><div class="lab i18n" data-lang="zh" style="display:none">QWK・BERTIN + CatBoost 混合模型</div></div>
+      <div class="metric"><div class="num">~87%</div><div class="lab i18n" data-lang="en">classification accuracy</div><div class="lab i18n" data-lang="es" style="display:none">precisión de clasificación</div><div class="lab i18n" data-lang="zh" style="display:none">分類準確率</div></div>
+      <div class="metric"><div class="num">822</div><div class="lab i18n" data-lang="en">texts, A1–C2</div><div class="lab i18n" data-lang="es" style="display:none">textos, A1–C2</div><div class="lab i18n" data-lang="zh" style="display:none">篇文本,A1–C2</div></div>
+      <div class="metric"><div class="num">238</div><div class="lab i18n" data-lang="en">linguistic features</div><div class="lab i18n" data-lang="es" style="display:none">características lingüísticas</div><div class="lab i18n" data-lang="zh" style="display:none">項語言特徵</div></div>
+    </div>
+
+    <div class="story">
+    <div class="i18n" data-lang="en">
+      <p>The best model pairs <a href="#carla-model">BERTIN with CatBoost</a> — the <strong>"BERTIN paradox":</strong> weakest model alone, strongest as a hybrid partner. This model uses 69 features, selected with L2 Synthesis feature selection, not the full 238 from the initial pipeline. It also holds up well against MultiAzterTest, the existing benchmark, beating it on CEFR discrimination while correlating strongly with it (ρ = 0.738).</p>
+      <h3>Study 2 — does difficulty <em>feel</em> the way the model says it should?</h3>
+      <p>Study 2 triangulates the model's predictions against real perceptions from Mandarin-L1 learners of Spanish, including affective variables like anxiety and engagement, and typological distance. Including affect required making a literature-backed case strong enough to survive real methodological pushback — not just asserting it belonged.</p>
+      <h3>Before the Ph.D. — the master's</h3>
+      <p>My M.A. in Applied Foreign Languages (NTUST, 2020–2022), advised by Dra. Sy-Ying Lee, asked a narrower version of the same question: are graded readers or authentic illustrated books better first material for beginning Spanish learners? A corpus analysis of verb variety, frequency, mood, and tense across both text types, plus a 12-week study with <a href="#teaching">Taiwanese Spanish majors</a>, became a 170-page manuscript — and the seed of everything since.</p>
+      <div class="note"><b>Next stop:</b> Study 1's morphosyntactic CEFR classification paper was accepted at <a href="https://neurips.cc/virtual/2026/loc/sydney/affinity-event/137770">NeurIPS 2026 (LatinX in AI)</a> — presenting in Sydney on December 7, 2026 (<a href="/lxai/">results and the post-paper update</a>). Previously presented at Edge Hill University (UK), Teachers College Columbia University, Westminster International University in Tashkent, and National Taipei University of Business. Two more papers on Study 1 &amp; 2 are queued for the XII Congreso Internacional de la AAH.</div>
+      <p>Alongside all this, a handful of smaller but important milestones pulled me further into the computational side: Text Analytics with Python (edX, 2023), a Professional Python Diploma from PUC (2023), CS50x: Introduction to Computer Science (2023), and CS50's Introduction to Programming with Python (HarvardX, 2026).</p>
+    </div>
+    <div class="i18n" data-lang="es" style="display:none">
+      <p>El mejor modelo combina <a href="#carla-model">BERTIN con CatBoost</a>, la <strong>"paradoja BERTIN":</strong> el más débil por sí solo, el mejor compañero en un híbrido. Este modelo usa 69 características, seleccionadas con L2 Synthesis feature selection, no las 238 completas del pipeline inicial. También supera a MultiAzterTest, el punto de referencia existente, superándolo en discriminación MCER mientras se correlaciona fuertemente con él (ρ = 0.738).</p>
+      <h3>Estudio 2: ¿la dificultad se <em>siente</em> como dice el modelo?</h3>
+      <p>El Estudio 2 triangula las predicciones del modelo con percepciones reales de aprendices de español con L1 mandarín, incluyendo variables afectivas como ansiedad y compromiso, además de la distancia tipológica. Incluir el factor afectivo exigió construir un argumento respaldado por la literatura lo suficientemente sólido para resistir un cuestionamiento metodológico real. No bastaba con afirmarlo.</p>
+      <h3>Antes del doctorado: la maestría</h3>
+      <p>Mi maestría en Lenguas Extranjeras Aplicadas (NTUST, 2020–2022), guiada por la Dra. Sy-Ying Lee, hizo una versión más acotada de la misma pregunta: ¿son mejores las lecturas graduadas o los libros ilustrados auténticos como primer material para principiantes de español? Un análisis de corpus sobre variedad, frecuencia, modo y tiempo verbal en ambos tipos de texto, más un estudio de 12 semanas con <a href="#teaching">estudiantes taiwaneses de español</a>, se convirtió en un manuscrito de 170 páginas, y la semilla de todo lo que vino después.</p>
+      <div class="note"><b>Próxima parada:</b> el artículo sobre clasificación MCER con rasgos morfosintácticos del Estudio 1 fue aceptado en <a href="https://neurips.cc/virtual/2026/loc/sydney/affinity-event/137770">NeurIPS 2026 (LatinX in AI)</a>; lo presento en Sídney el 7 de diciembre de 2026 (<a href="/lxai/">resultados y actualización</a>). Antes, presentado en Edge Hill University (Reino Unido), Teachers College de Columbia University, Westminster International University en Taskent, y National Taipei University of Business. Dos ponencias más sobre los Estudios 1 y 2 están programadas para el XII Congreso Internacional de la AAH.</div>
+      <p>En paralelo a todo esto, otros hitos más pequeños pero importantes me fueron acercando al área computacional: Text Analytics with Python (edX, 2023), un Diplomado en Python Profesional de la PUC (2023), CS50x: Introduction to Computer Science (2023), y CS50's Introduction to Programming with Python (HarvardX, 2026).</p>
+    </div>
+    <div class="i18n" data-lang="zh" style="display:none">
+      <p>表現最好的模型結合了<a href="#carla-model">BERTIN與CatBoost</a>——我稱之為「BERTIN悖論」:單獨使用時最弱,搭配使用時卻是最佳夥伴。這個模型使用的是69項特徵,以L2 Synthesis特徵篩選法選出,而非最初管線中完整的238項。此模型也優於現有基準工具MultiAzterTest,在CEFR分級判別上表現更佳,同時與其保持高度相關(ρ = 0.738)。</p>
+      <h3>研究二——難度感受是否與模型預測相符?</h3>
+      <p>研究二將模型預測結果,與以華語為母語的西班牙語學習者的真實感受進行三角驗證,並納入焦慮、投入程度等情感變項,以及語言類型距離。納入情感因素,需要建立足夠有文獻支持的論證,才能通過真正的方法論質疑——單靠主張是不夠的。</p>
+      <h3>攻讀博士之前——碩士階段</h3>
+      <p>我在NTUST的應用外語碩士學位(2020–2022),由李思穎(Sy-Ying Lee)教授指導,探討的是同一個問題的縮小版:對西語初學者而言,分級讀本與真實插畫童書,哪一種是更好的入門教材?透過比較兩種文本在動詞多樣性、頻率、語氣與時態上的語料分析,加上一項為期12週、以<a href="#teaching">台灣西班牙語主修學生</a>為對象的研究,最終完成了一份170頁的論文——也是後來一切研究的起點。</p>
+      <div class="note"><b>下一站:</b>研究一以構詞句法特徵進行CEFR分類的論文,已獲<a href="https://neurips.cc/virtual/2026/loc/sydney/affinity-event/137770">NeurIPS 2026(LatinX in AI)</a>接受,將於2026年12月7日在雪梨發表(<a href="/lxai/">研究結果與後續更新</a>)。此前曾於英國Edge Hill University、哥倫比亞大學Teachers College、塔什干Westminster International University、國立臺北商業大學發表。另有兩篇分別探討研究一與研究二的論文,已投稿至第十二屆亞洲西班牙語學者協會(AAH)國際大會。</div>
+      <p>與此同時,還有幾個規模較小、但同樣重要的里程碑,把我進一步帶向電腦運算領域:Text Analytics with Python(edX,2023年)、PUC的專業Python文憑課程(2023年)、CS50x: Introduction to Computer Science(2023年),以及HarvardX的CS50's Introduction to Programming with Python(2026年)。</p>
+    </div>
+    </div>
+
+    <h3>
+      <span class="i18n" data-lang="en">Publications &amp; reviewing</span>
+      <span class="i18n" data-lang="es" style="display:none">Publicaciones y revisión académica</span>
+      <span class="i18n" data-lang="zh" style="display:none">著作與學術審查</span>
+    </h3>
+    <div class="grid two">
+      <div class="card">
+        <h4>Morphosyntactic Features for CEFR Text Classification of L2 Spanish: An Acquisition-Informed Comparison Against L1-Designed Readability Tools</h4>
+        <p class="i18n" data-lang="en">Sole author, from my doctoral studies. <b>Accepted at NeurIPS 2026</b>, LatinX in AI affinity event, Sydney (December 7, 2026).</p>
+        <p class="i18n" data-lang="es" style="display:none">Autora única, a partir de mis estudios doctorales. <b>Aceptado en NeurIPS 2026</b>, evento de afinidad LatinX in AI, Sídney (7 de diciembre de 2026).</p>
+        <p class="i18n" data-lang="zh" style="display:none">單一作者,來自我的博士研究。<b>獲 NeurIPS 2026 接受</b>,於 LatinX in AI 社群活動(affinity event)發表,雪梨(2026年12月7日)。</p>
+        <a class="link" href="https://neurips.cc/virtual/2026/loc/sydney/affinity-event/137770">NeurIPS 2026 · LatinX in AI →</a>
+        <div class="tagrow"><span class="tag">NeurIPS 2026</span><span class="tag">LatinX in AI</span><span class="tag">Sydney</span></div>
+      </div>
+      <div class="card">
+        <h4>Spanish Graded Readers vs. Authentic Illustrated Texts</h4>
+        <p class="i18n" data-lang="en">Co-authored with Sy-Ying Lee. In active revision for the journal <em>System</em>, after an earlier round at <em>Reading in a Foreign Language</em>.</p>
+        <p class="i18n" data-lang="es" style="display:none">Coescrito con Sy-Ying Lee. En revisión activa para la revista <em>System</em>, tras una ronda anterior en <em>Reading in a Foreign Language</em>.</p>
+        <p class="i18n" data-lang="zh" style="display:none">與李思穎(Sy-Ying Lee)合著,目前正在為期刊《System》進行修訂,先前曾投稿至《Reading in a Foreign Language》。</p>
+      </div>
+      <div class="card">
+        <h4>Uso y adquisición de artículos en español como segunda lengua</h4>
+        <p class="i18n" data-lang="en">Valenzuela &amp; Toledo (2019). <em>Logos: Revista de Lingüística, Filosofía y Literatura</em>, 29(2), 268–285.</p>
+        <p class="i18n" data-lang="es" style="display:none">Valenzuela y Toledo (2019). <em>Logos: Revista de Lingüística, Filosofía y Literatura</em>, 29(2), 268–285.</p>
+        <p class="i18n" data-lang="zh" style="display:none">Valenzuela與Toledo(2019)。刊於《Logos: Revista de Lingüística, Filosofía y Literatura》,29(2),268–285頁。</p>
+      </div>
+    </div>
+    <p class="i18n" data-lang="en" style="margin-top:18px;">I also review for <em>Revista Literatura y Lingüística</em> (since 2022). From 2020 to 2026, until AI translation tools made the role redundant, I volunteered as a proofreader and English–Spanish translator for The Ehlers-Danlos Society, working on academic medical papers about EDS — see <a href="#journey">the honest part</a> for what came after.</p>
+    <p class="i18n" data-lang="es" style="display:none;margin-top:18px;">También reviso artículos para <em>Revista Literatura y Lingüística</em> (desde 2022). Desde 2020 hasta 2026, hasta que las herramientas de IA volvieron redundante ese rol, colaboré como correctora y traductora inglés–español para The Ehlers-Danlos Society, trabajando en artículos académicos médicos sobre el SED (ver <a href="#journey">la parte honesta</a> para lo que vino después).</p>
+    <p class="i18n" data-lang="zh" style="display:none;margin-top:18px;">此外,我自2022年起為《Revista Literatura y Lingüística》期刊審稿。從2020年到2026年,直到AI翻譯工具讓這個角色變得多餘為止,我擔任The Ehlers-Danlos Society的英西文校對與翻譯志工,協助翻譯關於EDS的學術醫學論文——後續發展請見<a href="#journey">誠實的部分</a>。</p>
+  </section>
+
+  <section id="game" class="reveal">
+    <p class="kicker"><span class="lvl">▶</span>
+      <span class="i18n" data-lang="en">play</span>
+      <span class="i18n" data-lang="es" style="display:none">juega</span>
+      <span class="i18n" data-lang="zh" style="display:none">來玩</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">Go play</span>
+      <span class="i18n" data-lang="es" style="display:none">Ve a jugar</span>
+      <span class="i18n" data-lang="zh" style="display:none">來玩吧</span>
+    </h2>
+
+    <blockquote class="i18n" data-lang="en">To game, or not to game: that is the question.</blockquote>
+    <blockquote class="i18n" data-lang="es" style="display:none">¡A jugar se ha dicho!</blockquote>
+    <blockquote class="i18n" data-lang="zh" style="display:none">人生如遊戲。</blockquote>
+
+    <p class="lede i18n" data-lang="en">Time for a quick break — go play.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Hora de una pausa rápida: ve a jugar.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">休息一下——去玩吧。</p>
+
+    <p>
+      <a class="btn primary i18n" data-lang="en" href="../games.html">All games →</a>
+      <a class="btn primary i18n" data-lang="es" style="display:none" href="../games.html">Todos los juegos →</a>
+      <a class="btn primary i18n" data-lang="zh" style="display:none" href="../games.html">所有遊戲 →</a>
+    </p>
+  </section>
+
+  <section id="projects" class="reveal">
+    <p class="kicker"><span class="lvl">B2</span>
+      <span class="i18n" data-lang="en">projects</span>
+      <span class="i18n" data-lang="es" style="display:none">proyectos</span>
+      <span class="i18n" data-lang="zh" style="display:none">專案</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">Things I've built</span>
+      <span class="i18n" data-lang="es" style="display:none">Cosas que he construido</span>
+      <span class="i18n" data-lang="zh" style="display:none">我打造過的東西</span>
+    </h2>
+    <p class="lede i18n" data-lang="en">Research doesn't stay in papers if I can help it — most of it turns into a tool, a site, or an app. Grouped below the way I actually think about them: <b>EdTech</b> first, <b>Health Tech</b> after.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Si depende de mí, la investigación no se queda solo en papers. Casi todo termina convirtiéndose en una herramienta, un sitio o una app. Agrupados abajo tal como realmente los pienso: primero <b>tecnología educativa</b>, después <b>tecnología en salud</b>.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">只要能力所及,我的研究不會只停留在論文裡——大多數最後都會變成一項工具、一個網站,或一款應用程式。以下依照我實際思考它們的方式分組:先是<b>教育科技</b>,再來是<b>醫療科技</b>。</p>
+
+    <h3>
+      <span class="i18n" data-lang="en">EdTech</span>
+      <span class="i18n" data-lang="es" style="display:none">Tecnología educativa</span>
+      <span class="i18n" data-lang="zh" style="display:none">教育科技</span>
+    </h3>
+    <!-- ============ CARLA SPOTLIGHT ============ -->
+    <div class="spotlight flagship skin skin-carla" id="carla-model"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><span class="st-bar"></span><span class="st-url">carla-sla.streamlit.app</span><span class="st-menu">Deploy&nbsp;&nbsp;⋮</span></div><div class="sh-sig"><div class="st-input">Pega aquí un texto en español…</div><div class="st-levels"><span>A1</span><span>A2</span><span class="on">B1</span><span>B2</span><span>C1</span><span>C2</span></div></div></div>
+      <span class="flag"><span class="i18n" data-lang="en">flagship · new version</span><span class="i18n" data-lang="es" style="display:none">proyecto insignia · versión nueva</span><span class="i18n" data-lang="zh" style="display:none">代表作・全新版本</span></span>
+      <h4>CARLA</h4>
+      <div class="i18n" data-lang="en">
+        <p>CARLA is my readability app for Spanish: paste any text, get its CEFR level (A1–C2). It's the first dream on this page I actually got to build, and still the biggest thing I've contributed to Spanish-language learning: a working answer to the question a decade of teaching left me with. <em>Is this text too hard for the person in front of me?</em> It's named for my 乾女兒, my goddaughter, whose Spanish name is Carla, and read as a backronym: <strong>C</strong>omputational <strong>A</strong>ssessment of <strong>R</strong>eadability and <strong>L</strong>eveling <strong>A</strong>utomation.</p>
+        <p>Under the hood is the research from <a href="#research">Study 1</a>, built, trained, and shipped solo on consumer hardware: 822 CEFR-labelled texts, 238 linguistic features, and open Spanish transformers (BERTIN, BETO, MarIA) fused with CatBoost. The "BERTIN paradox" is the frugal-engineering point: the weakest model alone became the strongest hybrid partner. The same research line is now a NeurIPS 2026 poster (LatinX in AI, Sydney), where acquisition-informed morphosyntactic features, led by the subjunctive, held up better than transformer embeddings on books and publishers the model had never seen. I've since re-tested everything with whole books kept out of training, and <a href="/lxai/">the update is public</a>, including what I had to revise.</p>
+        <p>Where it's going: the new version is live, CARLA already calibrates the levels in <a href="#leehzn">leehzn</a>, and next is a recommender pairing CARLA's score with Project Gutenberg's Spanish catalog, so a learner at low B1 can find authentic texts they can actually read. Building CARLA gave me the technical confidence to start <a href="#zebraup">ZebraUp</a>. But this one came first. It's still the one I'm proudest of.</p>
+      </div>
+      <div class="i18n" data-lang="es" style="display:none">
+        <p>CARLA es mi app de lecturabilidad para el español: pegas cualquier texto y te devuelve su nivel MCER (A1–C2). Es el primer sueño de esta página que realmente pude construir, y sigue siendo la mayor contribución que he hecho al aprendizaje del español: una respuesta concreta a la pregunta que me dejaron diez años de docencia. <em>¿Este texto es demasiado difícil para la persona que tengo delante?</em> Lleva el nombre de mi 乾女兒 (mi ahijada), cuyo nombre en español es Carla, y se lee como acrónimo: <strong>C</strong>omputational <strong>A</strong>ssessment of <strong>R</strong>eadability and <strong>L</strong>eveling <strong>A</strong>utomation.</p>
+        <p>Por dentro está la investigación del <a href="#research">Estudio 1</a>, desarrollada, entrenada y publicada en solitario, en hardware de consumo: 822 textos etiquetados por nivel MCER, 238 características lingüísticas y transformers abiertos en español (BERTIN, BETO, MarIA) combinados con CatBoost. La «paradoja de BERTIN» resume esta ingeniería frugal: el modelo más débil por sí solo se convirtió en el mejor compañero híbrido. Esta misma línea de investigación es ahora un póster en NeurIPS 2026 (LatinX in AI, Sídney): los rasgos morfosintácticos basados en la adquisición, con el subjuntivo a la cabeza, resistieron mejor que los embeddings de transformers frente a libros y editoriales que el modelo nunca había visto. Después volví a probarlo todo dejando cada libro completo fuera del entrenamiento, y <a href="/lxai/">la actualización es pública</a>, incluido lo que tuve que corregir.</p>
+        <p>Lo que viene: la versión nueva ya está en línea, CARLA ya calibra los niveles de <a href="#leehzn">leehzn</a>, y lo siguiente es un recomendador que combine el puntaje de CARLA con el catálogo en español de Proyecto Gutenberg, para que un aprendiz en nivel B1 bajo encuentre textos auténticos que realmente pueda leer. Construir CARLA me dio la confianza técnica para empezar <a href="#zebraup">ZebraUp</a>. Pero este proyecto vino primero. Sigue siendo del que estoy más orgullosa.</p>
+      </div>
+      <div class="i18n" data-lang="zh" style="display:none">
+        <p>CARLA 是我為西班牙語打造的可讀性應用程式:貼上任何文本,就能取得它的 CEFR 等級(A1–C2)。這是這一頁上我第一個真正做出來的夢想,至今也仍是我對西班牙語學習最大的貢獻:對十年教學留給我的那個問題,一個可運作的答案。<em>這篇文章,對眼前這個人來說,會不會太難?</em> 它以我的乾女兒命名——她的西班牙文名字正是 Carla;當作縮寫來看,CARLA 就是 <strong>C</strong>omputational <strong>A</strong>ssessment of <strong>R</strong>eadability and <strong>L</strong>eveling <strong>A</strong>utomation。</p>
+        <p>它的核心是<a href="#research">研究一</a>的成果,由我一人在個人消費級硬體上開發、訓練並部署:822 篇標註 CEFR 等級的文本、238 項語言特徵,以及與 CatBoost 融合的開源西語 Transformer 模型(BERTIN、BETO、MarIA)。「BERTIN 悖論」正是這項節省資源工程的亮點:單獨表現最弱的模型,卻成為最強的混合夥伴。同一條研究路線如今成為 NeurIPS 2026 的海報論文(LatinX in AI,雪梨):以語言習得為基礎的構詞句法特徵(以虛擬式為首),在模型從未見過的書籍與出版社上,表現比 Transformer 嵌入更穩健。之後我把每本書完整排除在訓練之外,重新檢驗了所有結果,<a href="/lxai/">更新內容已公開</a>,包括我必須修正的部分。</p>
+        <p>接下來:新版本已經上線,CARLA 也已用來校準 <a href="#leehzn">leehzn</a> 的分級;下一步是將 CARLA 的分數與古騰堡計畫的西班牙語書目結合的推薦系統,讓 B1 初階的學習者也能找到自己真正讀得懂的真實文本。打造 CARLA 給了我開始 <a href="#zebraup">ZebraUp</a> 的技術信心。但 CARLA 才是最早的。它,仍然是我最引以為傲的作品。</p>
+      </div>
+      <div class="link-row">
+        <a class="btn primary" href="https://carla-sla.streamlit.app"><span class="i18n" data-lang="en">Try CARLA →</span><span class="i18n" data-lang="es" style="display:none">Prueba CARLA →</span><span class="i18n" data-lang="zh" style="display:none">試用 CARLA →</span></a>
+        <a href="/lxai/"><span class="i18n" data-lang="en">The NeurIPS paper and update →</span><span class="i18n" data-lang="es" style="display:none">El artículo de NeurIPS y su actualización →</span><span class="i18n" data-lang="zh" style="display:none">NeurIPS 論文與更新 →</span></a>
+      </div>
+      <div class="tagrow"><span class="tag">Python</span><span class="tag">transformers</span><span class="tag">NLP</span><span class="tag">BERTIN</span><span class="tag">CatBoost</span><span class="tag">Morphosyntax</span><span class="tag">CEFR</span><span class="tag">NeurIPS 2026</span><span class="tag">Streamlit</span></div>
+    </div>
+    
+    <!-- ============ CKJ-ESP SPOTLIGHT ============ -->
+    <div class="spotlight skin skin-ckj" id="ckj-esp" style="margin-top:26px;"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>CKJ-ESP</b><span>Diccionario · Visión y estructura · Sobre la autora</span><span class="ck-tg">◐ ◑ Aa</span></div><div class="sh-sig"><div class="ck-entry"><span class="ck-w">是</span><span class="ck-dot">·</span><span class="ck-w">이다</span><span class="ck-dot">·</span><span class="ck-w">です</span><span class="ck-gl">la cópula · 中文 · 한국어 · 日本語</span></div></div></div>
+      <h4>CKJ-ESP</h4>
+      <div class="i18n" data-lang="en">
+        <p>CKJ-ESP is a Spanish-first, Pleco-style comparative dictionary connecting Mandarin (Taiwan), Korean, and Japanese, side by side, in Spanish: vocabulary, grammar, and writing systems, plus the connections a "one language at a time" course never draws. Ten articles live so far — the copula (是 / 이다 / です), keyboard layouts (注音, hangul, かな), how to actually read hangul and hiragana/katakana, and the 214 Kangxi radicals among them — sourced from TOCFL/MOEdict, KRDICT, and JMdict, with stroke order from Taiwan's Ministry of Education. Built as a static site — no server, no tracking, just text and structure.</p>
+        <p>Where it's going: more articles, closer integration with Tonestamp and leehzn, and eventually an API for anyone building CJK ↔ Spanish tools. This is the language project I move between three languages for daily — which makes it the one I'm most personally invested in keeping alive.</p>
+      </div>
+      <div class="i18n" data-lang="es" style="display:none">
+        <p>CKJ-ESP es un diccionario comparativo con el español al centro, al estilo Pleco, que conecta mandarín (Taiwán), coreano y japonés, lado a lado, en español: vocabulario, gramática y sistemas de escritura, además de las conexiones que un curso de «un idioma a la vez» nunca traza. Diez artículos publicados hasta ahora, entre ellos la cópula (是 / 이다 / です), los teclados (注音, hangul, かな), cómo leer de verdad hangul e hiragana/katakana, y los 214 radicales Kangxi, con datos de TOCFL/MOEdict, KRDICT y JMdict, y trazos de escritura del Ministerio de Educación de Taiwán. Desarrollado como sitio estático — sin servidores, sin rastreo, pura estructura y texto.</p>
+        <p>Lo que viene: más artículos, integración más estrecha con Tonestamp y leehzn, y eventualmente una API para quien quiera construir herramientas CJK ↔ español. Es el proyecto de idiomas entre el que me muevo a diario, en tres lenguas, lo que lo convierte en el que más me importa personalmente mantener con vida.</p>
+      </div>
+      <div class="i18n" data-lang="zh" style="display:none">
+        <p>CKJ-ESP是一套以西班牙語為核心、類似Pleco的比較式辭典,將台灣華語、韓語與日語並列比較,以西班牙語呈現:詞彙、語法與文字系統,還有「一次只學一種語言」的課程從未串連起來的關聯。目前已發表十篇文章——包括繫詞(是 / 이다 / です)、鍵盤配置(注音、韓文鍵盤、假名)、如何真正讀懂韓文與平假名/片假名,以及214個康熙部首——資料來源包括TOCFL/MOEdict、KRDICT與JMdict,筆順則取自台灣教育部。全站以靜態網站架構建立——無伺服器負擔、無追蹤程式碼,回歸純粹的文本與結構。</p>
+        <p>接下來:更多文章、與Tonestamp及leehzn更緊密的整合,以及未來可能推出的API,讓任何想打造CJK↔西班牙語工具的人都能使用。這是我每天在三種語言之間切換的語言專案——也因此,是我最想全力守護下去的一個。</p>
+      </div>
+      <div class="link-row">
+        <a href="https://ckj.paulinavl.com">ckj.paulinavl.com →</a>
+        <a href="https://ckj.paulinavl.com/vision/">
+          <span class="i18n" data-lang="en">Vision &amp; structure →</span>
+          <span class="i18n" data-lang="es" style="display:none">Visión y estructura →</span>
+          <span class="i18n" data-lang="zh" style="display:none">願景與架構 →</span>
+        </a>
+        <a href="../games/ckj-esp.html">
+          <span class="i18n" data-lang="en">Play the CKJ-ESP Match game →</span>
+          <span class="i18n" data-lang="es" style="display:none">Juega CKJ-ESP Empareja →</span>
+          <span class="i18n" data-lang="zh" style="display:none">來玩 CKJ-ESP 配對遊戲 →</span>
+        </a>
+      </div>
+      <div class="tagrow"><span class="tag">Comparative Linguistics</span><span class="tag">Lexicography</span><span class="tag">Spanish ↔ CJK</span><span class="tag">TOCFL / KRDICT / JMdict</span><span class="tag">Static Site</span></div>
+    </div>
+
+    <!-- ============ GRID: NAS + TONE STAMP ============ -->
+    <div class="grid two" style="margin-top:26px;">
+      <div class="card skin skin-gh" id="nas"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><span class="gh-repo">▤ Poln4 / <b>nas-project</b></span><span class="gh-pub">Public</span></div><div class="sh-sig"><span class="gh-file">☰ README.md</span></div></div>
+        <h4>NAS Project</h4>
+        <p class="i18n" data-lang="en">The answer to <a href="../games/nas.html">the name game</a>. A system built to acknowledge and respect diverse name structures and preferences — because most software still assumes everyone's name fits one Western template.</p>
+        <p class="i18n" data-lang="es" style="display:none">La respuesta al <a href="../games/nas.html">juego de nombres</a>. Un sistema diseñado para reconocer y respetar la diversidad de estructuras y preferencias en los nombres de las personas, porque la mayoría del software todavía asume que todos los nombres encajan en un solo modelo occidental.</p>
+        <p class="i18n" data-lang="zh" style="display:none"><a href="../games/nas.html">名字遊戲</a>的答案。一套用來尊重並辨識多元姓名結構與命名偏好的系統——因為大多數軟體仍預設所有人的姓名都符合單一西方命名模板。</p>
+        <a class="link" href="https://github.com/Poln4/nas-project">github.com/Poln4/nas-project →</a>
+        <div class="tagrow"><span class="tag">Python</span><span class="tag">Internationalization (i18n)</span><span class="tag">Data Modeling</span><span class="tag">Inclusive Design</span></div>
+      </div>
+      <!-- ============ TONE STAMP CARD ============ -->
+      <div class="card skin skin-tone" id="tonestamp"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><div class="w-title"><span class="w-box">─</span><span class="w-name">印調 TONESTAMP.EXE</span><span class="w-btns"><i>_</i><i>▢</i><i>✕</i></span></div><div class="w-menu"><u>F</u>ile&nbsp;&nbsp;<u>E</u>dit&nbsp;&nbsp;<u>O</u>ptions&nbsp;&nbsp;<u>H</u>elp</div></div><div class="sh-sig"><span class="t1">媽</span><span class="t2">麻</span><span class="t3">馬</span><span class="t4">罵</span><span class="t5">嗎</span><small>mā · má · mǎ · mà · ma</small></div></div>
+      <h4>
+        <span class="i18n" data-lang="en">Tone Stamp</span>
+        <span class="i18n" data-lang="es" style="display:none">Tone Stamp</span>
+        <span class="i18n" data-lang="zh" style="display:none">Tone Stamp</span>
+      </h4>
+      <p class="i18n" data-lang="en">A reading tool for learners of Chinese that colors characters to make components, radicals, or pronunciation patterns visible at a glance — the same instinct behind my <a href="#research">Spanish readability work</a>, aimed at a language I'm still learning myself. Now paired with Decks: free, browser-based flashcard sets organized by TOCFL level (準1 through 流利/Fluent), with flip cards, keyboard navigation, a zhuyin/pinyin/off reading toggle, and room for your own example sentences. Two of seven levels are live so far (準1 · 152 cards, 準2 · 179 cards); studying online stays free, with an optional Ko-fi link for anyone who wants to export or print a deck.</p>
+      <p class="i18n" data-lang="es" style="display:none">Una herramienta de lectura para estudiantes de chino que colorea los caracteres para hacer visibles a simple vista sus componentes, radicales o patrones de pronunciación, el mismo instinto detrás de mi <a href="#research">trabajo de lecturabilidad</a> en español, aplicado a un idioma que yo misma sigo aprendiendo. Ahora viene con Decks: mazos de tarjetas (flashcards) gratuitos, en el navegador, organizados por nivel del TOCFL (準1 hasta 流利/Fluido), con tarjetas que se voltean, navegación por teclado, un selector de lectura zhuyin/pinyin/apagado, y espacio para tus propias frases de ejemplo. Dos de siete niveles ya están listos (準1 · 152 tarjetas, 準2 · 179 tarjetas); estudiar en línea se mantiene gratis, con un enlace opcional a Ko-fi para quien quiera exportar o imprimir un mazo.</p>
+      <p class="i18n" data-lang="zh" style="display:none">一款為中文學習者設計的閱讀工具,透過為漢字上色,讓部件、部首或發音規律一目了然——這和我在<a href="#research">西班牙語可讀性研究</a>中的想法如出一轍,只是這次用在一個我自己也還在學習的語言上。現在還多了Decks:免費、在瀏覽器中使用的字卡組,依TOCFL分級(準1到流利級)排列,可翻面、可用鍵盤操作,並提供注音/拼音/關閉的發音顯示切換,也能加入自己的例句。目前已上線兩個等級(準1・152張卡、準2・179張卡);線上學習維持免費,另提供選用的Ko-fi連結,供想匯出或列印字卡組的人使用。</p>
+      <a class="link" href="https://tonestamp.paulinavl.com">tonestamp.paulinavl.com →</a>
+      <a class="link" href="https://tonestamp.paulinavl.com/decks/">
+        <span class="i18n" data-lang="en">Decks →</span>
+        <span class="i18n" data-lang="es" style="display:none">Decks →</span>
+        <span class="i18n" data-lang="zh" style="display:none">Decks →</span>
+      </a>
+      <div class="tagrow"><span class="tag">EdTech</span><span class="tag">Chinese Pedagogy</span><span class="tag">Readability</span><span class="tag">Visualization</span><span class="tag">Flashcards</span><span class="tag">TOCFL</span></div>
+      </div>
+    </div><!-- /grid two -->
+    
+    <h3 style="margin-top:38px;">
+      <span class="i18n" data-lang="en">For teachers</span>
+      <span class="i18n" data-lang="es" style="display:none">Para profes</span>
+      <span class="i18n" data-lang="zh" style="display:none">給老師的工具</span>
+    </h3>
+    <div class="card skin skin-perhora" id="perhora" style="margin-top:14px;"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>PerHora</b><span>✅ 🔁 📅 💰 🧾 🌙</span></div><div class="sh-sig"><div class="ph-week"><span class="d done">L<i>✓</i></span><span class="d done">M<i>✓</i></span><span class="d today">M<i>•</i></span><span class="d">J<i>•</i></span><span class="d">V<i>•</i></span><span class="d off">S</span><span class="d off">D</span></div></div></div>
+      <h4>PerHora</h4>
+      <p class="i18n" data-lang="en">"Your classes and pay, clear and calm." An iPhone app for anyone paid per class across several places: yoga and Pilates instructors, dance and music teachers, tutors, coaches, and teachers like me. Tap a class as done in a weekly view, set up recurring classes, and see monthly totals per studio, classroom, or private student: earned, received, owed, or paid in advance. Rates per class, hour, package, week, or month, in NT$, US$ or other currencies. Designed with ADHD in mind (low distraction, dark mode, high contrast, larger text), with no account, no ads, and no tracking: the data stays on the phone. In English, Traditional Chinese, and Latin American Spanish.</p>
+      <p class="i18n" data-lang="es" style="display:none">«Tus clases y tus pagos, claros y en calma». Una app de iPhone para quien cobra por clase en varios lugares: instructoras de yoga y pilates, profes de danza y música, tutores, entrenadores y profes como yo. Marcas una clase como hecha en la vista semanal, programas clases recurrentes y ves los totales del mes por estudio, sala o estudiante particular: lo ganado, lo recibido, lo adeudado y lo pagado por adelantado. Tarifas por clase, hora, paquete, semana o mes, en NT$, US$ u otras monedas. Diseñada pensando en el TDAH (pocas distracciones, modo oscuro, alto contraste, letra más grande), sin cuenta, sin anuncios y sin rastreo: los datos se quedan en el teléfono. En inglés, chino tradicional y español latinoamericano.</p>
+      <p class="i18n" data-lang="zh" style="display:none">「課程與收入,清楚又安心。」一款給在多處按堂計酬者的 iPhone App:瑜伽與皮拉提斯老師、舞蹈與音樂老師、家教、教練,還有像我這樣的老師。在週檢視中一鍵標記已上完的課、設定固定課程,並依教室、場館或私人學生查看每月總額:已賺、已收、待收或預付。可依每堂、每小時、套裝、每週或每月計費,支援新台幣、美元等幣別。以 ADHD 友善為設計出發點(低干擾、深色模式、高對比、較大字體),不需帳號、沒有廣告、不追蹤:資料只存在手機裡。提供英文、繁體中文與拉丁美洲西班牙語。</p>
+      <a class="link" href="https://perhora.paulinavl.com">perhora.paulinavl.com →</a>
+      <div class="tagrow"><span class="tag i18n" data-lang="en">coming soon to the App Store</span><span class="tag i18n" data-lang="es" style="display:none">muy pronto en el App Store</span><span class="tag i18n" data-lang="zh" style="display:none">即將登上 App Store</span><span class="tag">iOS</span><span class="tag">Privacy-first</span><span class="tag">Accessibility</span><span class="tag">EN · 中文 · ES</span></div>
+    </div>
+
+    <h3 style="margin-top:38px;">
+      <span class="i18n" data-lang="en">Health Tech</span>
+      <span class="i18n" data-lang="es" style="display:none">Tecnología en salud</span>
+      <span class="i18n" data-lang="zh" style="display:none">醫療科技</span>
+    </h3>
+
+    <div class="spotlight skin skin-zebra" id="zebraup"><div class="skin-head" aria-hidden="true"><div class="zb-stripes"></div><div class="sh-chrome"><b>🦓 Zebras</b><span>ZebraUp · ZebraPace · Compare · Novedades</span></div><div class="sh-sig"><span class="zb-tag">Herramientas hechas por una zebra, para otras zebras.</span></div></div>
+      <h4>ZebraUp</h4>
+      <div class="i18n" data-lang="en">
+        <p>ZebraUp is an mHealth app for people navigating rare or hard-to-diagnose conditions — the "zebras," in medical slang, that get overlooked while clinicians look for more common explanations. It helps patients walk into short consultations with concrete data instead of a blurred memory of symptoms: structured symptom tracking, a timeline they can hand to a new specialist, and language built around how patients actually describe what's happening to them, not just clinical checklists.</p>
+        <p>It is also a study in solo, privacy-first engineering: a local-first Dart/Flutter app designed so the patient's data stays on their device, with no mandatory cloud dependency — a deliberate single-developer architecture that removes servers, subscriptions, and vulnerability surface from the equation. The point is legibility: making an invisible, disbelieved illness visible to the only person who can treat it.</p>
+        <p>I'm currently gathering structured data on how patients with complex, multi-system conditions communicate with their care teams — where that communication breaks down, and what actually helps — with the aim of publishing a study that uses ZebraUp as its case study. More on why I built this in <a href="#journey">the honest part</a>.</p>
+        <p><b>Update:</b> ZebraUp and ZebraPace now live together at <a href="https://zebras.paulinavl.com">Zebras</a>, "tools made by a zebra, for other zebras." Both are free on the iPhone App Store, with Android and web versions in testing. ZebraUp now also produces a summary a doctor can read in a minute before an appointment, and an hEDS panel that organizes your history around the 2017 criteria (organizing, not self-diagnosing). Spanish comes first; no account, no streaks.</p>
+      </div>
+      <div class="i18n" data-lang="es" style="display:none">
+        <p>ZebraUp es una app de mHealth para personas que navegan condiciones raras o difíciles de diagnosticar — las "cebras", en la jerga médica, que quedan sin ver mientras los clínicos buscan explicaciones más comunes. Ayuda a los pacientes a llegar a consultas breves con datos concretos en vez de un recuerdo difuso de sus síntomas: seguimiento estructurado, una línea de tiempo que pueden entregar a un nuevo especialista, y un lenguaje construido a partir de cómo los pacientes realmente describen lo que les pasa, no solo listas clínicas de verificación.</p>
+        <p>Es también un ejercicio de ingeniería en solitario con privacidad como prioridad: una aplicación en Dart/Flutter con arquitectura <em>local-first</em>, donde los datos residen exclusivamente en el dispositivo del usuario sin depender obligatoriamente de la nube. Una decisión deliberada de desarrollo individual que elimina servidores, suscripciones y riesgos de seguridad. El objetivo es la legibilidad: hacer visible una condición invisible ante el único profesional que puede tratarla.</p>
+        <p>Actualmente estoy recopilando datos estructurados sobre cómo se comunican con sus equipos médicos las personas con condiciones complejas y multisistémicas (dónde se rompe esa comunicación y qué realmente ayuda), con el objetivo de publicar un estudio que use ZebraUp como caso de estudio. Más sobre por qué construí esto en <a href="#journey">la parte honesta</a>.</p>
+        <p><b>Novedad:</b> ZebraUp y ZebraPace ahora viven juntas en <a href="https://zebras.paulinavl.com">Zebras</a>, «herramientas hechas por una zebra, para otras zebras». Ambas son gratuitas en el App Store de iPhone, y las versiones para Android y web están en pruebas. ZebraUp ahora también genera un resumen que un médico puede leer en un minuto antes de la consulta, y un panel de SEDh que ordena tu historial según los criterios de 2017 (para organizar, no para autodiagnosticarse). El español va primero; sin cuenta y sin rachas.</p>
+      </div>
+      <div class="i18n" data-lang="zh" style="display:none">
+        <p>ZebraUp 是一款專為罕見或難以診斷疾病患者打造的 mHealth 應用程式——也就是醫學術語中被忽略的「斑馬」,那些在醫師優先考慮常見診斷時容易被忽略的病例。它幫助病患在短暫的門診時間裡,帶著具體的資料而非模糊的症狀記憶進入診間:結構化的症狀追蹤、可交給新專科醫師參考的時間軸,以及貼近病患實際描述症狀方式(而非僅是臨床檢核表)所設計的用語。</p>
+        <p>這同時也是一項以「隱私優先」為核心的獨立工程實踐:採用 Dart/Flutter 開發的「本地優先」(local-first)架構,確保患者的醫療數據完全保存在本機裝置上,無需強制依賴雲端伺服器——這種刻意的單人開發架構設計,徹底消除了伺服器維護成本、訂閱費用與隱私外洩風險。核心目標就是「可讀性」:讓隱形且常被忽視的疾病,在能給予治療的醫師眼前變得清晰可見。</p>
+        <p>我目前正在蒐集結構化資料,了解患有複雜、多系統疾病的病患如何與醫療團隊溝通——溝通在哪裡出現斷點、什麼真正有幫助——目標是發表一篇以 ZebraUp 作為案例研究的論文。關於我為何打造這個工具,更多細節請見<a href="#journey">誠實的部分</a>。</p>
+        <p><b>最新消息:</b>ZebraUp 與 ZebraPace 現在一起收錄在 <a href="https://zebras.paulinavl.com">Zebras</a>——「由一隻斑馬,為其他斑馬打造的工具」。兩款都已在 iPhone App Store 免費上架,Android 與網頁版正在測試中。ZebraUp 現在也能產生一份醫師在看診前一分鐘就能讀完的摘要,並提供依 2017 年標準整理病史的 hEDS 面板(用於整理,而非自我診斷)。以西班牙語為優先;不需帳號,沒有連續打卡。</p>
+      </div>
+      <div class="link-row">
+        <a href="https://zebras.paulinavl.com">zebras.paulinavl.com →</a>
+        <a href="https://github.com/Poln4/ZebraUp">github.com/Poln4/ZebraUp →</a>
+        <a href="https://bsky.app/profile/zebraup.bsky.social">@zebraup on Bluesky →</a>
+        <a href="../games/eds-timeline.html">
+          <span class="i18n" data-lang="en">Play the EDS Timeline game →</span>
+          <span class="i18n" data-lang="es" style="display:none">Juega la Cronología del SED →</span>
+          <span class="i18n" data-lang="zh" style="display:none">來玩 EDS 時間軸遊戲 →</span>
+        </a>
+      </div>
+      <div class="tagrow"><span class="tag">Dart</span><span class="tag">Flutter</span><span class="tag">health tech</span><span class="tag">mHealth</span><span class="tag">Patient Advocacy</span><span class="tag">UX Writing</span></div>
+    </div>
+
+    <!-- ============ ZEBRAPACE CARD (projects + dreams compatible) ============ -->
+    <div class="card skin skin-zebra skin-zpace" id="zebrapace" style="margin-top:26px;"><div class="skin-head" aria-hidden="true"><div class="zb-stripes"></div><div class="sh-chrome"><b>🦓 ZebraPace</b><span>Zebras · App Store</span></div><div class="sh-sig"><div class="zp-batt"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><span>🥄 3 / 5</span></div></div></div>
+      <h4>ZebraPace</h4>
+      <div class="i18n" data-lang="en">
+        <p>🦓 "The 1% Journey." A pacing-first energy and fitness tracker for people managing Ehlers-Danlos Syndromes, Post-Exertional Malaise, dysautonomia, and their comorbidities. Traditional fitness apps reward streaks and linear progress — which can actively harm chronic, cyclical conditions — so ZebraPace works the other way: a "spoon" battery that reflects real daily capacity, a gentle 1% growth rule instead of a push, and PEM-precaution alerts if you overdo it. Rest counts as a successful health intervention, not a broken streak.</p>
+        <p>Grew directly out of the same story behind <a href="#zebraup">ZebraUp</a>. Now on the iPhone App Store: it reads steps, sleep, and heart data from Apple Health or Health Connect, draws a PEM caution line, and supports gradual exercise progression. Android is in testing: <a href="mailto:paulinavl@icloud.com?subject=ZebraPace%20Android%20testing">email me</a> to join.</p>
+      </div>
+      <div class="i18n" data-lang="es" style="display:none">
+        <p>🦓 «El viaje del 1%». Un rastreador de energía y actividad física centrado en el ritmo (pacing), para personas que viven con Síndromes de Ehlers-Danlos, malestar post-esfuerzo (PEM), disautonomía y sus comorbilidades. Las apps de fitness tradicionales premian las rachas y el progreso lineal (algo que puede dañar activamente a quienes viven condiciones crónicas y cíclicas), así que ZebraPace hace lo contrario: una batería de «cucharas» que refleja la capacidad real del día, una regla de crecimiento del 1% en vez de exigir más, y alertas de precaución PEM si te excedes. Descansar cuenta como una intervención de salud exitosa, no como una racha rota.</p>
+        <p>Nació directamente de la misma historia detrás de <a href="#zebraup">ZebraUp</a>. Ya está en el App Store de iPhone: toma tus pasos, sueño y frecuencia cardíaca desde Apple Health o Health Connect, marca una línea de precaución de PEM y acompaña una progresión gradual del ejercicio. Android está en pruebas: <a href="mailto:paulinavl@icloud.com?subject=ZebraPace%20Android%20testing">escríbeme</a> para participar.</p>
+      </div>
+      <div class="i18n" data-lang="zh" style="display:none">
+        <p>🦓「1%的旅程」。一款以「節奏(pacing)」為核心的能量與體能追蹤工具,專為患有埃勒斯-當洛斯症候群、運動後不適(PEM)、自律神經失調及其共病的人設計。傳統健身App獎勵連續打卡與線性進步,但這對慢性、週期性疾病患者反而可能造成傷害——ZebraPace反其道而行:以「湯匙」電量呈現當天真正的能量餘裕,以溫和的1%成長原則取代「再拼一點」的壓力,並在超出負荷時發出PEM警示。休息本身就是成功的健康介入,而不是打卡中斷。</p>
+        <p>這個構想,直接源自<a href="#zebraup">ZebraUp</a>背後的同一段故事。現已在 iPhone App Store 上架:從 Apple 健康或 Health Connect 讀取步數、睡眠與心率資料,標出 PEM 警戒線,並支援循序漸進的運動進程。Android 版測試中,歡迎<a href="mailto:paulinavl@icloud.com?subject=ZebraPace%20Android%20testing">寫信給我</a>加入。</p>
+      </div>
+      <a class="link" href="https://zebras.paulinavl.com">zebras.paulinavl.com →</a>
+      <div class="tagrow">
+        <span class="tag i18n" data-lang="en">App Store · Android testing</span>
+        <span class="tag i18n" data-lang="es" style="display:none">App Store · pruebas en Android</span>
+        <span class="tag i18n" data-lang="zh" style="display:none">App Store・Android 測試中</span>
+        <span class="tag">Health Tech</span><span class="tag">Pacing</span><span class="tag">EDS / PEM</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="dreams" class="reveal collapsible">
+    <p class="bridge i18n" data-lang="en">Not everything here is finished. These two are being built right now, and both are already open to try.</p>
+    <p class="bridge i18n" data-lang="es" style="display:none">No todo lo de acá está terminado. Estos dos se están construyendo ahora mismo, y ya puedes probar ambos.</p>
+    <p class="bridge i18n" data-lang="zh" style="display:none">這裡的東西還沒全部完成。這兩個正在打造中,而且都已經可以試用。</p>
+    <p class="kicker"><span class="lvl">β</span>
+      <span class="i18n" data-lang="en">in progress</span>
+      <span class="i18n" data-lang="es" style="display:none">en desarrollo</span>
+      <span class="i18n" data-lang="zh" style="display:none">開發中</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">Currently building</span>
+      <span class="i18n" data-lang="es" style="display:none">En construcción ahora mismo</span>
+      <span class="i18n" data-lang="zh" style="display:none">正在打造中</span>
+    </h2>
+
+    <div class="tldr">
+      <p class="i18n" data-lang="en">Two EdTech projects in motion, one in each direction: <b>leehzn</b>, a graded Spanish-reading platform for Korean, Chinese and Japanese speakers, now in beta testing; and <b>Zhuyin · 注音</b>, built with Chinese Tutor, which teaches zhuyin to Spanish speakers with real words.</p>
+      <p class="i18n" data-lang="es" style="display:none">Dos proyectos de tecnología educativa en marcha, uno en cada dirección: <b>leehzn</b>, una plataforma de lectura graduada de español para hablantes de coreano, chino y japonés, ahora en pruebas beta; y <b>Zhuyin · 注音</b>, hecha con Chinese Tutor, que enseña zhuyin a hispanohablantes con palabras reales.</p>
+      <p class="i18n" data-lang="zh" style="display:none">兩個正在進行的教育科技專案,各朝一個方向:<b>leehzn</b>,為韓語、中文、日語母語者設計的西班牙語分級閱讀平台,目前進入測試階段;以及與 Chinese Tutor 合作的<b>Zhuyin · 注音</b>,用真實詞彙教西語母語者學注音。</p>
+    </div>
+    <button type="button" class="story-toggle" data-target="dreams"></button>
+
+    <div class="story">
+    <p class="lede i18n" data-lang="en">Spanish for East Asian learners, and Taiwanese Mandarin for Spanish speakers: the two directions I live between every day, each getting its own tool.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Español para quienes aprenden desde Asia del Este, y mandarín de Taiwán para hispanohablantes: las dos direcciones entre las que vivo a diario, cada una con su propia herramienta.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">給東亞學習者的西班牙語,以及給西語母語者的台灣華語:這是我每天往返其間的兩個方向,各自有了屬於自己的工具。</p>
+
+    <h3>
+      <span class="i18n" data-lang="en">EdTech</span>
+      <span class="i18n" data-lang="es" style="display:none">Tecnología educativa</span>
+      <span class="i18n" data-lang="zh" style="display:none">教育科技</span>
+    </h3>
+
+    <div class="grid two">
+      <div class="card skin skin-leehzn" id="leehzn"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b>leehzn</b><span>ES · EN · 한국어 · 繁體中文 · 日本語</span><span class="lz-wip">en construcción · Taipei</span></div><div class="sh-sig"><div class="lz-gloss"><span><b>Yo</b>我<br>나는<br>私は</span><span><b>leo</b>讀<br>읽어요<br>読みます</span><span><b>un libro</b>一本書<br>책을<br>本を</span></div></div></div>
+        <h4>leehzn</h4>
+        <p class="i18n" data-lang="en">A graded Spanish-reading platform built specifically for Korean, Chinese, and Japanese speakers — contrastive grammar explained from each native language, levels calibrated with my own <a href="#carla-model">CARLA readability model</a>, real Latin American Spanish from day one. Now in beta testing, launching in Taiwan with Mandarin speakers first, with Korean and Japanese to follow.</p>
+        <p class="i18n" data-lang="es" style="display:none">Una plataforma de lectura graduada de español construida específicamente para hablantes de coreano, chino y japonés: gramática contrastiva explicada desde cada lengua materna, niveles calibrados con mi propio <a href="#carla-model">modelo de lecturabilidad CARLA</a>, español latinoamericano real desde el primer día. Ahora en pruebas beta, con lanzamiento en Taiwán primero para hablantes de mandarín, y luego coreano y japonés.</p>
+        <p class="i18n" data-lang="zh" style="display:none">一個專為韓語、中文、日語母語者設計的西班牙語分級閱讀平台——依母語提供對比語法說明,難度分級以我自行開發的<a href="#carla-model">CARLA可讀性模型</a>校準,從第一天就採用道地的拉丁美洲西班牙語。目前進入測試階段,將先在台灣以華語母語者為對象推出,韓語與日語版本隨後跟進。</p>
+        <a class="link" href="https://leehzn.paulinavl.com">leehzn.paulinavl.com →</a>
+        <div class="tagrow"><span class="tag i18n" data-lang="en">beta testing</span><span class="tag i18n" data-lang="es" style="display:none">pruebas beta</span><span class="tag i18n" data-lang="zh" style="display:none">測試階段</span><span class="tag">EdTech</span><span class="tag">Graded Reading</span><span class="tag">Contrastive Grammar</span><span class="tag">CARLA</span></div>
+      </div>
+      <div class="card skin skin-zhuyin" id="zhuyin-app"><div class="skin-head" aria-hidden="true"><div class="sh-chrome"><b><span class="zy-logo">注</span> Zhuyin · 注音</b><span>Panel docente · 文A</span></div><div class="sh-sig"><span class="zy-t">媽<i>ㄇㄚ</i></span><span class="zy-t">國<i>ㄍㄨㄛˊ</i></span><span class="zy-t">你<i>ㄋㄧˇ</i></span><span class="zy-t">爸<i>ㄅㄚˋ</i></span></div></div>
+        <h4>Zhuyin · 注音</h4>
+        <p class="i18n" data-lang="en">A student app, built with the teachers at Chinese Tutor, that takes Spanish speakers from ㄅㄆㄇㄈ to TOCFL. Six zhuyin lessons compare each symbol with Spanish sounds; then comes vocabulary by TOCFL level, colored by tone — the <a href="#projects">Tone Stamp</a> idea — with zhuyin beside every character, plus stroke tracing that flags stroke-order and direction mistakes for the student's teacher. Now at its own home: Taiwanese Mandarin, traditional characters, no pinyin, a teacher panel, and iPhone and Android apps.</p>
+        <p class="i18n" data-lang="es" style="display:none">Una app para estudiantes, desarrollada junto a las profesoras de Chinese Tutor, que lleva a hispanohablantes de ㄅㄆㄇㄈ al TOCFL. Seis lecciones de zhuyin comparan cada símbolo con los sonidos del español; después viene el vocabulario por nivel del TOCFL, coloreado por tono (la idea de <a href="#projects">Tone Stamp</a>) y con zhuyin junto a cada carácter, además de un trazado de caracteres que avisa al profesor los errores de orden y dirección de los trazos. Ahora tiene su propio sitio: mandarín de Taiwán, caracteres tradicionales, sin pinyin, panel docente y apps para iPhone y Android.</p>
+        <p class="i18n" data-lang="zh" style="display:none">一款與 Chinese Tutor 老師們共同打造的學生App,帶領西語母語者從ㄅㄆㄇㄈ一路走到TOCFL。六堂注音課將每個符號與西班牙語發音對照;接著是依TOCFL等級排列的詞彙,以聲調上色(延續 <a href="#projects">Tone Stamp</a> 的概念),每個字旁都附上注音;還有描字練習,會把筆順與筆畫方向的錯誤回報給學生的老師。現在有了自己的網站:台灣華語、正體字、不用拼音,附教師面板,並提供 iPhone 與 Android App。</p>
+        <a class="link" href="https://zhuyin101.paulinavl.com">zhuyin101.paulinavl.com →</a>
+        <div class="tagrow"><span class="tag i18n" data-lang="en">new</span><span class="tag i18n" data-lang="es" style="display:none">nuevo</span><span class="tag i18n" data-lang="zh" style="display:none">新</span><span class="tag">Zhuyin</span><span class="tag">TOCFL</span><span class="tag">Tone Colors</span><span class="tag">Stroke Tracing</span></div>
+      </div>
+    </div>
+
+    <!-- <h3 style="margin-top:38px;">
+      <span class="i18n" data-lang="en">Health Tech</span>
+      <span class="i18n" data-lang="es" style="display:none">Tecnología en salud</span>
+      <span class="i18n" data-lang="zh" style="display:none">醫療科技</span>
+    </h3>
+
+    <div class="grid two">
+      <div class="card">
+        <h4>ZebraPace</h4>
+        <div class="i18n" data-lang="en">
+          <p>🦓 "The 1% Journey." A pacing-first energy and fitness tracker for people managing Ehlers-Danlos Syndromes, Post-Exertional Malaise, dysautonomia, and their comorbidities. Traditional fitness apps reward streaks and linear progress — which can actively harm chronic, cyclical conditions — so ZebraPace works the other way: a "spoon" battery that reflects real daily capacity, a gentle 1% growth rule instead of a push, and PEM-precaution alerts if you overdo it. Rest counts as a successful health intervention, not a broken streak.</p>
+        </div>
+        <div class="i18n" data-lang="es" style="display:none">
+          <p>🦓 «El viaje del 1%». Un rastreador de energía y actividad física centrado en el ritmo (pacing), para personas que viven con Síndromes de Ehlers-Danlos, malestar post-esfuerzo (PEM), disautonomía y sus comorbilidades. Las apps de fitness tradicionales premian las rachas y el progreso lineal (algo que puede dañar activamente a quienes viven condiciones crónicas y cíclicas), así que ZebraPace hace lo contrario: una batería de «cucharas» que refleja la capacidad real del día, una regla de crecimiento del 1% en vez de exigir más, y alertas de precaución PEM si te excedes. Descansar cuenta como una intervención de salud exitosa, no como una racha rota.</p>
+        </div>
+        <div class="i18n" data-lang="zh" style="display:none">
+          <p>🦓「1%的旅程」。一款以「節奏(pacing)」為核心的能量與體能追蹤工具,專為患有埃勒斯-當洛斯症候群、運動後不適(PEM)、自律神經失調及其共病的人設計。傳統健身App獎勵連續打卡與線性進步,但這對慢性、週期性疾病患者反而可能造成傷害——ZebraPace反其道而行:以「湯匙」電量呈現當天真正的能量餘裕,以溫和的1%成長原則取代「再拼一點」的壓力,並在超出負荷時發出PEM警示。休息本身就是成功的健康介入,而不是打卡中斷。</p>
+        </div>
+        <p class="i18n" data-lang="en">Grew directly out of the same story behind <a href="#zebraup">ZebraUp</a>. Currently running with just me as the case study; if you're navigating something similar and are curious, I'm happy to share this first phase before building it out further.</p>
+        <p class="i18n" data-lang="es" style="display:none">Nació directamente de la misma historia detrás de <a href="#zebraup">ZebraUp</a>. Por ahora la estoy usando solo yo, a modo de caso de estudio. Si te interesa, con gusto comparto esta primera fase antes de avanzar a algo más elaborado.</p>
+        <p class="i18n" data-lang="zh" style="display:none">這個構想,直接源自<a href="#zebraup">ZebraUp</a>背後的同一段故事。目前只有我自己在使用,作為案例研究。如果你有興趣,我很樂意在進一步完善之前,先分享這個第一階段的版本。</p>
+        <a class="link" href="https://zebrapace.streamlit.app">zebrapace.streamlit.app →</a>
+        <div class="tagrow">
+          <span class="tag i18n" data-lang="en">early beta</span>
+          <span class="tag i18n" data-lang="es" style="display:none">beta temprana</span>
+          <span class="tag i18n" data-lang="zh" style="display:none">早期測試版</span>
+          <span class="tag">Health Tech</span><span class="tag">Pacing</span><span class="tag">EDS / PEM</span><span class="tag">Streamlit</span>
+        </div>
+      </div>
+    </div>
+    </div> -->
+  </section>
+
+  <section id="skills" class="reveal">
+    <p class="bridge i18n" data-lang="en">All of the above runs on a fairly specific toolkit.</p>
+    <p class="bridge i18n" data-lang="es" style="display:none">Todo lo anterior funciona con un conjunto de herramientas bastante específico.</p>
+    <p class="bridge i18n" data-lang="zh" style="display:none">以上這一切,靠的是一套相當特定的工具組。</p>
+    <p class="kicker"><span class="lvl">—</span>
+      <span class="i18n" data-lang="en">toolkit</span>
+      <span class="i18n" data-lang="es" style="display:none">herramientas</span>
+      <span class="i18n" data-lang="zh" style="display:none">技能工具</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">What I build with</span>
+      <span class="i18n" data-lang="es" style="display:none">Con qué construyo</span>
+      <span class="i18n" data-lang="zh" style="display:none">我使用的工具</span>
+    </h2>
+    <div class="skills-list">
+      <span>Python</span><span>R</span><span>C / C++</span><span>SQL</span><span>HTML / CSS</span>
+      <span>spaCy</span><span>scikit-learn</span><span>NLTK</span><span>XGBoost</span>
+      <span>transformers (BETO, MarIA, BERTIN)</span><span>pandas</span><span>NumPy</span>
+      <span>corpus linguistics</span><span>Flask</span><span>Git / GitHub</span>
+      <span>Moodle</span><span>H5P</span>
+    </div>
+    <div class="tldr" style="margin-top:20px;">
+      <p style="margin-bottom:10px;">
+        <b class="i18n" data-lang="en">Soft skills</b><b class="i18n" data-lang="es" style="display:none">Habilidades blandas</b><b class="i18n" data-lang="zh" style="display:none">軟實力</b>
+      </p>
+      <div class="tagrow" style="margin-top:0;">
+        <span class="tag i18n" data-lang="en">Detail-Oriented</span><span class="tag i18n" data-lang="es" style="display:none">Orientada al Detalle</span><span class="tag i18n" data-lang="zh" style="display:none">注重細節</span>
+        <span class="tag i18n" data-lang="en">Multidisciplinary</span><span class="tag i18n" data-lang="es" style="display:none">Multidisciplinaria</span><span class="tag i18n" data-lang="zh" style="display:none">跨領域</span>
+        <span class="tag i18n" data-lang="en">Self-Directed</span><span class="tag i18n" data-lang="es" style="display:none">Autónoma</span><span class="tag i18n" data-lang="zh" style="display:none">自主學習</span>
+        <span class="tag i18n" data-lang="en">Cross-Cultural Communicator</span><span class="tag i18n" data-lang="es" style="display:none">Comunicación Intercultural</span><span class="tag i18n" data-lang="zh" style="display:none">跨文化溝通</span>
+        <span class="tag i18n" data-lang="en">Resilient</span><span class="tag i18n" data-lang="es" style="display:none">Resiliente</span><span class="tag i18n" data-lang="zh" style="display:none">堅韌不拔</span>
+      </div>
+    </div>
+    <h3>
+      <span class="i18n" data-lang="en">Languages</span>
+      <span class="i18n" data-lang="es" style="display:none">Idiomas</span>
+      <span class="i18n" data-lang="zh" style="display:none">語言能力</span>
+    </h3>
+    <div class="skills-list i18n" data-lang="en">
+      <span>Spanish — native</span><span>English — fluent (TOEFL iBT 102/120)</span><span>Mandarin — intermediate</span><span>Korean — elementary</span>
+    </div>
+    <div class="skills-list i18n" data-lang="es" style="display:none">
+      <span>Español: nativo</span><span>Inglés: fluido (TOEFL iBT 102/120)</span><span>Mandarín: intermedio</span><span>Coreano: elemental</span>
+    </div>
+    <div class="skills-list i18n" data-lang="zh" style="display:none">
+      <span>西班牙語——母語</span><span>英語——流利(TOEFL iBT 102/120)</span><span>華語——中等程度</span><span>韓語——初級</span>
+    </div>
+    <h3>
+      <span class="i18n" data-lang="en">Affiliations</span>
+      <span class="i18n" data-lang="es" style="display:none">Afiliaciones</span>
+      <span class="i18n" data-lang="zh" style="display:none">學會與組織</span>
+    </h3>
+    <div class="skills-list">
+      <span>LSA — Linguistic Society of America</span>
+      <span>ASELE: enseñanza del español como lengua extranjera</span>
+    </div>
+  </section>
+
+  <section id="journey" class="reveal collapsible">
+    <p class="bridge i18n" data-lang="en">None of this happened as smoothly as it reads so far. Here's the part usually left out.</p>
+    <p class="bridge i18n" data-lang="es" style="display:none">Nada de esto ocurrió tan sin problemas como se lee hasta ahora. Esta es la parte que normalmente se omite.</p>
+    <p class="bridge i18n" data-lang="zh" style="display:none">以上這一切,都不像讀起來那樣順利。以下是通常被省略的部分。</p>
+    <p class="kicker"><span class="lvl">C1</span>
+      <span class="i18n" data-lang="en">the honest part</span>
+      <span class="i18n" data-lang="es" style="display:none">la parte honesta</span>
+      <span class="i18n" data-lang="zh" style="display:none">誠實的部分</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">The messy middle</span>
+      <span class="i18n" data-lang="es" style="display:none">El proceso desordenado</span>
+      <span class="i18n" data-lang="zh" style="display:none">混亂的中間過程</span>
+    </h2>
+
+    <div class="tldr">
+      <p class="i18n" data-lang="en">6 scholarships took me from Chile to South Korea, New York, and Taiwan. Stopped competitive coaching due to Ehlers-Danlos Syndrome, and later saw AI make my Ehlers-Danlos Society volunteer translation work redundant — both experiences led directly to <a href="#zebraup">ZebraUp</a>. Also navigating a job market where formal training competes with untrained native speakers and AI-assisted work.</p>
+      <p class="i18n" data-lang="es" style="display:none">6 becas me llevaron de Chile a Corea del Sur, Nueva York y Taiwán. Dejé de entrenar de forma competitiva por el Síndrome de Ehlers-Danlos. Más tarde, la IA volvió redundante mi trabajo voluntario de traducción para la Ehlers-Danlos Society. Ambas experiencias llevaron directamente a <a href="#zebraup">ZebraUp</a>. También navego un mercado laboral donde la formación formal compite con hablantes nativos sin entrenamiento y trabajo asistido por IA.</p>
+      <p class="i18n" data-lang="zh" style="display:none">6筆獎學金帶我從智利到韓國、紐約與台灣。因埃勒斯-當洛斯症候群而停止競技教練工作,後來又眼見AI讓我在Ehlers-Danlos Society的翻譯志工工作變得多餘——這兩段經歷都直接促成了<a href="#zebraup">ZebraUp</a>的誕生。同時也在一個正式訓練必須與未受訓的母語者、以及AI輔助工作競爭的就業市場中摸索前進。</p>
+    </div>
+    <button type="button" class="story-toggle" data-target="journey"></button>
+
+    <div class="story">
+    <div class="i18n" data-lang="en">
+      <p class="lede">A live CV usually hides the parts that weren't smooth. Here's some of what actually got me here.</p>
+      <p>Nobody in my family had a map for any of this, so I've drawn most of it myself, one scholarship application at a time. Six of them, so far, got me from Chile to South Korea to New York to Taiwan.</p>
+      <p>Chronic illness has its own tax here. Real medical support for a connective-tissue condition is hard to find anywhere, and harder still in Taiwan — finding specialists who actually understand it has been its own separate fight. Steady work hasn't been simple either: in Taiwan, any native Spanish speaker can end up teaching Spanish with no training or credentials required, and now, anyone with access to AI can write enough code to pass for the work being done. It's hard not to feel years of training counting for less every year.</p>
+      <p>For a while, coaching was part of the plan too. Then <mark class="gold">Ehlers-Danlos Syndrome</mark> made that impossible — a connective-tissue condition that, after years of frustration and one knee injury too many, meant I had to stop coaching soccer and basketball for good. I even trained and earned a Football Statistician Certificate (Genius Sport, 2024), to stay near the game from the sidelines and report matches around Taiwan — but my body wouldn't cooperate with that either. That long, exhausting fight to be heard about my own health is exactly what became <a href="#zebraup"><strong>ZebraUp</strong></a>. More recently, AI tools made my volunteer translation work for the Ehlers-Danlos Society redundant — that one stung, honestly — but it's part of what pushed me to put that energy fully into ZebraUp instead.</p>
+      <p>I also completed the Be There Certificate (Born This Way Foundation, 2023), on how to support someone through a mental health crisis.</p>
+      <p>And underneath all of it: I've been lucky to stretch a single five-year scholarship across two degrees, two years for the master's, three for the Ph.D., and I'm close to the finish line now.</p>
+    </div>
+    <div class="i18n" data-lang="es" style="display:none">
+      <p class="lede">Un CV en vivo normalmente esconde las partes que no fueron fáciles. Esto es parte de lo que realmente me trajo hasta aquí.</p>
+      <p>Nadie en mi familia tenía un mapa para nada de esto, así que he ido dibujando el mío, una postulación a beca a la vez. Seis becas, hasta ahora, me han llevado de Chile a Corea del Sur, a Nueva York y a Taiwán.</p>
+      <p>La enfermedad crónica tiene su propio costo aparte. El apoyo médico real para una condición del tejido conectivo es difícil de encontrar en cualquier parte, y más difícil todavía en Taiwán. Encontrar especialistas que de verdad la entiendan ha sido su propia pelea. Encontrar trabajo estable tampoco ha sido simple: en Taiwán, cualquier persona que hable español como lengua materna puede terminar enseñando español sin necesidad de formación ni credenciales, y ahora, cualquier persona con acceso a IA puede escribir suficiente código como para que el trabajo parezca hecho. Cuesta no sentir que los años de formación pesan cada vez menos.</p>
+      <p>Por un tiempo, entrenar también fue parte del plan. Luego el <mark class="gold">Síndrome de Ehlers-Danlos</mark> lo hizo imposible (una condición del tejido conectivo que, tras años de frustración y una lesión de rodilla de más, me obligó a dejar de entrenar fútbol y básquetbol para siempre). Incluso me formé y obtuve un Football Statistician Certificate (Genius Sport, 2024), para seguir cerca del juego desde la banca y reportar partidos por Taiwán. Pero mi cuerpo tampoco cooperó con eso. Esa lucha larga y agotadora por ser escuchada sobre mi propia salud es exactamente lo que se convirtió en <a href="#zebraup"><strong>ZebraUp</strong></a>. Hace poco, herramientas de IA volvieron redundante mi trabajo voluntario de traducción para la Ehlers-Danlos Society (eso me dolió, honestamente), pero también fue parte de lo que terminó de empujarme a poner esa energía por completo en ZebraUp.</p>
+      <p>También completé el Be There Certificate (Born This Way Foundation, 2023), sobre cómo acompañar a alguien que atraviesa una crisis de salud mental.</p>
+      <p>Y bajo todo esto: tuve la suerte de estirar una sola beca de cinco años entre dos grados, dos años para la maestría, tres para el doctorado, y ahora estoy cerca de cruzar la meta. </p>
+    </div>
+    <div class="i18n" data-lang="zh" style="display:none">
+      <p class="lede">一份「即時更新」的履歷,通常會隱藏那些不順利的部分。以下是真正把我帶到這裡的一些歷程。</p>
+      <p>家人沒有人能為我指路,所以這條路大多是我自己一步步摸索出來的,靠著一次又一次申請獎學金。到目前為止,六筆獎學金帶我從智利走到韓國、紐約,再到台灣。</p>
+      <p>慢性病有它自己的代價。結締組織疾病要找到真正理解的醫療支持並不容易,在台灣更是如此——找到真正懂這個病的專科醫師,一直是另一場獨立的戰鬥。找到穩定的工作也不簡單:在台灣,任何以西班牙語為母語的人都可能在沒有受過訓練、沒有任何證照的情況下教起西班牙語;而現在,任何能使用AI的人,也能寫出「看起來完成了工作」的程式碼。很難不去感覺,多年累積的訓練,一年比一年更不值錢。</p>
+      <p>有一段時間,當教練也在我的計畫之中。後來,<mark class="gold">埃勒斯-當洛斯症候群(Ehlers-Danlos)</mark>讓這件事變得不可能——這是一種結締組織疾病;在多年的挫折與又一次膝蓋受傷之後,我不得不徹底放棄足球與籃球的教練工作。我甚至受訓並取得了Football Statistician Certificate證照(Genius Sport,2024年),想從場邊繼續靠近這項運動、在台灣各地報導比賽——但我的身體同樣無法配合。正是這場漫長而耗盡心力、為自己的健康發聲的奮鬥,最終化為 <a href="#zebraup"><strong>ZebraUp</strong></a>。不久前,AI工具讓我在Ehlers-Danlos Society的翻譯志工工作變得多餘——說實話,那件事讓我很受傷——但這也是促使我把那份心力完全投入ZebraUp的原因之一。</p>
+      <p>我也完成了Be There Certificate(Born This Way Foundation,2023年),學習如何陪伴正在經歷心理健康危機的人。</p>
+      <p>而在這一切之下:我很幸運能把一筆為期五年的獎學金,拉長橫跨兩個學位,兩年完成碩士,三年用於博士階段,如今已經接近終點。</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="support" class="reveal">
+    <p class="kicker"><span class="lvl">C2</span>
+      <span class="i18n" data-lang="en">what's next</span>
+      <span class="i18n" data-lang="es" style="display:none">qué sigue</span>
+      <span class="i18n" data-lang="zh" style="display:none">接下來</span>
+    </p>
+    <h2>
+      <span class="i18n" data-lang="en">Work with me, or back this work</span>
+      <span class="i18n" data-lang="es" style="display:none">Trabaja conmigo, o apoya este trabajo</span>
+      <span class="i18n" data-lang="zh" style="display:none">與我合作,或支持這項研究</span>
+    </h2>
+    <p class="lede i18n" data-lang="en">The invisible has texture — and I build lenses for it. Tone Stamp colors the tones of Mandarin you can't hear; ZebraUp draws the pain patterns of a chronic condition a doctor can't see; CARLA turns the hidden difficulty of a Spanish text into a number anyone can read. Same problem, same engineer. EdTech and health tech aren't two jobs — they're two applications of the same instinct: making the invisible legible.</p>
+    <p class="lede i18n" data-lang="es" style="display:none">Lo invisible tiene textura y yo construyo lentes para verlo. Tone Stamp colorea los tonos del mandarín que no se escuchan; ZebraUp dibuja los patrones de dolor de una condición crónica que un médico no ve; CARLA convierte la dificultad oculta de un texto en español en un número que cualquiera puede leer. Mismo problema, misma ingeniera. EdTech y health tech no son dos trabajos: son dos aplicaciones del mismo instinto: hacer legible lo invisible.</p>
+    <p class="lede i18n" data-lang="zh" style="display:none">看不見的東西,其實有紋理——而我,就是打造透鏡的人。Tone Stamp 為聽不見的華語聲調上色;ZebraUp 勾勒出慢性病患連醫師都看不見的疼痛樣態;CARLA 把西班牙語文本背後隱藏的難度,變成任何人都能讀懂的數字。同一個問題,同一位工程師。教育科技與醫療科技不是兩份工作——它們是同一個直覺的兩種應用:讓看不見的,變得可讀。</p>
+
+    <blockquote class="i18n" data-lang="en">An engineer of lenses: whether I'm coloring invisible Mandarin tones or charting invisible illness symptoms, the work is the same — turning complex, unseen reality into something clear and human.</blockquote>
+    <blockquote class="i18n" data-lang="es" style="display:none">Una ingeniera de lentes: ya sea coloreando tonos invisibles del mandarín o trazando síntomas invisibles de una enfermedad, el trabajo es el mismo: convertir la realidad compleja e invisible en algo claro y humano.</blockquote>
+    <blockquote class="i18n" data-lang="zh" style="display:none">一位打造透鏡的工程師:無論是為看不見的華語聲調上色,還是描繪看不見的疾病症狀,我正在做的事始終相同——把複雜而隱形的現實,變成清晰而人性化的東西。</blockquote>
+
+
+    <div class="support-box">
+      <h3 style="margin-top:0;">
+        <span class="i18n" data-lang="en">Why back this work</span>
+        <span class="i18n" data-lang="es" style="display:none">Por qué apoyar este trabajo</span>
+        <span class="i18n" data-lang="zh" style="display:none">為什麼支持這項工作</span>
+      </h3>
+      <p class="i18n" data-lang="en">Institutions with millions in funding haven't built tools like these for language learners or chronic-illness patients. A solo developer did, on a shoestring, with zero operating cost. Funding this work isn't charity — it's funding R&amp;D for communities the system overlooks, run by the person who already knows how to ship. A small monthly contribution is what keeps the lenses free for everyone who needs them.</p>
+      <p class="i18n" data-lang="es" style="display:none">Las instituciones con millones de financiamiento no han construido herramientas como estas para quienes aprenden idiomas ni para pacientes con enfermedades crónicas. Lo hizo una desarrolladora en solitario, con recursos mínimos y costo operativo cero. Financiar este trabajo no es caridad: es financiar I+D para comunidades que el sistema ignora, dirigido por la persona que ya sabe cómo entregar resultados. Un aporte mensual pequeño es lo que mantiene los lentes gratuitos para todos los que los necesitan.</p>
+      <p class="i18n" data-lang="zh" style="display:none">擁有數百萬資金的大型機構,從未為語言學習者或慢性病患者打造過這樣的工具。是一位獨立開發者,以極少的資源、零營運成本,獨自完成了這一切。支持這項工作不是慈善——而是為被主流系統忽略的社群,挹注由「已經知道如何交付成果的人」主導的研發經費。每個月一點點的支持,就能讓這些「透鏡」繼續免費開放給每一位需要的人。</p>
+
+        <a class="btn primary" href="mailto:paoo.ss@gmail.com?subject=Let's%20work%20together">
+          <span class="i18n" data-lang="en">Get in touch</span>
+          <span class="i18n" data-lang="es" style="display:none">Contáctame</span>
+          <span class="i18n" data-lang="zh" style="display:none">與我聯繫</span>
+        </a>
+        <a class="btn" href="https://ko-fi.com/H5A623H7L3">
+          <span class="i18n" data-lang="en">Support on Ko-fi</span>
+          <span class="i18n" data-lang="es" style="display:none">Apóyame en Ko-fi</span>
+          <span class="i18n" data-lang="zh" style="display:none">在 Ko-fi 支持我</span>
+        </a>
+        <a class="btn" href="https://github.com/sponsors/Poln4">GitHub Sponsors</a>
+        <a class="btn" href="../Paulina_Valenzuela_Lagos_CV.pdf" download>
+          <span class="i18n" data-lang="en">Download CV ↓</span>
+          <span class="i18n" data-lang="es" style="display:none">Descargar CV ↓</span>
+          <span class="i18n" data-lang="zh" style="display:none">下載履歷 ↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="../resume_version_a.html">Résumé (NLP/AI)</a>
+      <a href="../resume_version_b.html">Résumé (EdTech)</a>
+      <a href="mailto:paoo.ss@gmail.com">paoo.ss@gmail.com</a>
+      <a href="https://linkedin.com/in/paulina-valenzuela-lagos">LinkedIn</a>
+      <a href="https://orcid.org/0009-0006-1635-7823">ORCID</a>
+      <a href="https://github.com/Poln4">GitHub</a>
+      <a href="https://bsky.app/profile/paulinavl.bsky.social">Bluesky</a>
+      <a href="https://mastodon.social/@paulinavl">Mastodon</a>
+      <a href="https://paulinavl.substack.com">Substack</a>
+    </div>
+
+    <p style="margin-top:16px;">
+      <span class="i18n" data-lang="en">Taipei, Taiwan · updated 2026</span>
+      <span class="i18n" data-lang="es" style="display:none">Taipéi, Taiwán · actualizado en 2026</span>
+      <span class="i18n" data-lang="zh" style="display:none">台灣台北・2026年更新</span>
+    </p>
+  </footer>
+
+</main>
+
+<script>
+  const root = document.documentElement;
+  const btnLight = document.getElementById('btn-light');
+  const btnDark = document.getElementById('btn-dark');
+  function applyTheme(t){
+    if(t === 'dark'){
+      root.setAttribute('data-theme','dark');
+      btnDark.classList.add('active'); btnLight.classList.remove('active');
+      btnDark.setAttribute('aria-pressed','true'); btnLight.setAttribute('aria-pressed','false');
+    } else {
+      root.removeAttribute('data-theme');
+      btnLight.classList.add('active'); btnDark.classList.remove('active');
+      btnLight.setAttribute('aria-pressed','true'); btnDark.setAttribute('aria-pressed','false');
+    }
+    try{ localStorage.setItem('theme', t); }catch(e){}
+  }
+  let savedTheme = 'light';
+  try{
+    savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }catch(e){}
+  applyTheme(savedTheme);
+  btnLight.addEventListener('click', () => applyTheme('light'));
+  btnDark.addEventListener('click', () => applyTheme('dark'));
+
+  const btnEn = document.getElementById('btn-en');
+  const btnEs = document.getElementById('btn-es');
+  const btnZh = document.getElementById('btn-zh');
+  let currentLang = 'en';
+  function applyLang(l){
+    currentLang = l;
+    document.querySelectorAll('.i18n').forEach(el => { el.style.display = (el.dataset.lang === l) ? '' : 'none'; });
+    root.setAttribute('data-lang', l);
+    root.lang = l === 'zh' ? 'zh-Hant' : l;
+    [btnEn, btnEs, btnZh].forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
+    ({en: btnEn, es: btnEs, zh: btnZh})[l].classList.add('active');
+    ({en: btnEn, es: btnEs, zh: btnZh})[l].setAttribute('aria-pressed','true');
+    try{ localStorage.setItem('lang', l); }catch(e){}
+    if (typeof storyToggles !== 'undefined') storyToggles.forEach(labelStoryToggle);
+  }
+  let savedLang = 'en';
+  try{ savedLang = localStorage.getItem('lang') || 'en'; }catch(e){}
+  applyLang(savedLang);
+  btnEn.addEventListener('click', () => applyLang('en'));
+  btnEs.addEventListener('click', () => applyLang('es'));
+  btnZh.addEventListener('click', () => applyLang('zh'));
+
+  /* ---------- recruiter view ---------- */
+  const btnStory = document.getElementById('btn-story');
+  const btnRecruiter = document.getElementById('btn-recruiter');
+  const STORY_TOGGLE_T = {
+    collapsed: { en:'Read the full story ↓', es:'Leer la historia completa ↓', zh:'閱讀完整故事 ↓' },
+    expanded:  { en:'Show summary ↑', es:'Ver el resumen ↑', zh:'顯示摘要 ↑' }
+  };
+  var storyToggles = [...document.querySelectorAll('.story-toggle')];
+  function labelStoryToggle(btn){
+    const section = btn.closest('section');
+    const expanded = section && section.classList.contains('expanded');
+    const dict = expanded ? STORY_TOGGLE_T.expanded : STORY_TOGGLE_T.collapsed;
+    btn.textContent = dict[currentLang] || dict.en;
+  }
+  storyToggles.forEach(btn => {
+    labelStoryToggle(btn);
+    btn.addEventListener('click', () => {
+      const section = btn.closest('section');
+      section.classList.toggle('expanded');
+      labelStoryToggle(btn);
+    });
+  });
+  const rnLinks = document.querySelectorAll('.reader-note .rn-link');
+  function syncReaderNote(m){
+    rnLinks.forEach(el => el.classList.toggle('active', el.dataset.mode === m));
+  }
+  function applyMode(m){
+    if(m === 'recruiter'){ root.setAttribute('data-mode','recruiter'); btnRecruiter.classList.add('active'); btnStory.classList.remove('active'); }
+    else { root.removeAttribute('data-mode'); btnStory.classList.add('active'); btnRecruiter.classList.remove('active'); }
+    syncReaderNote(m);
+    try{ localStorage.setItem('mode', m); }catch(e){}
+  }
+  let savedMode = 'story';
+  try{ savedMode = localStorage.getItem('mode') || 'story'; }catch(e){}
+  applyMode(savedMode);
+  btnStory.addEventListener('click', () => applyMode('story'));
+  btnRecruiter.addEventListener('click', () => applyMode('recruiter'));
+  rnLinks.forEach(el => el.addEventListener('click', () => applyMode(el.dataset.mode)));
+
+  const menuBtn = document.getElementById('menu-btn');
+  const navPanel = document.getElementById('nav-panel');
+  const controlsEl = document.querySelector('.controls');
+  function setMenu(open){
+    navPanel.classList.toggle('open', open);
+    controlsEl.classList.toggle('expanded', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenu(!navPanel.classList.contains('open'));
+  });
+  navPanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', (e) => {
+    if (!navPanel.contains(e.target) && e.target !== menuBtn) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  const stamps = document.querySelectorAll('.rail-stamp');
+  const sections = [...stamps].map(s => document.getElementById(s.dataset.target)).filter(Boolean);
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const idx = sections.indexOf(entry.target);
+        if (idx === -1) return;
+        if (entry.isIntersecting) stamps[idx].classList.add('active');
+      });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    sections.forEach(s => io.observe(s));
+  }
+
+  const revealSections = document.querySelectorAll('section.reveal');
+  if ('IntersectionObserver' in window){
+    const revealIo = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){ entry.target.classList.add('in'); obs.unobserve(entry.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    revealSections.forEach(s => revealIo.observe(s));
+  } else {
+    revealSections.forEach(s => s.classList.add('in'));
+  }
+
+</script>
+
+<script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script>
+<script type='text/javascript'>
+  kofiwidget2.init('Support me on Ko-fi', '#b8b8b8', 'H5A623H7L3');
+  kofiwidget2.draw();
+</script>
+<!-- 100% privacy-first analytics -->
+<script data-collect-dnt="true" async src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
+
+</body>
+</html>
