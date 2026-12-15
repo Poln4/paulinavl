@@ -63,7 +63,8 @@
   .called:first-child{background:#e6f4ec;border-color:var(--green);font-weight:700}
   .done{color:var(--green);font-weight:700}
   @media print{
-    nav,header .sub,#panelCartones,.callbtns,.hint{display:none!important}
+    nav,header .sub,#controls,#panelCantar,.callbtns,.hint{display:none!important}
+    #panelCartones{display:block!important}
     body{background:#fff}
     main{max-width:none;padding:0}
     #cards{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -86,7 +87,7 @@
 
 <main>
   <section id="panelCartones">
-    <div class="panel">
+    <div class="panel" id="controls">
       <label for="words">Palabras o frases (una por línea)</label>
       <textarea id="words" spellcheck="false"></textarea>
       <div class="presets">
