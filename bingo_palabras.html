@@ -65,8 +65,9 @@
   @media print{
     nav,header .sub,#panelCartones,.callbtns,.hint{display:none!important}
     body{background:#fff}
+    main{max-width:none;padding:0}
     #cards{grid-template-columns:repeat(2,1fr);gap:10px}
-    .card{page-break-inside:avoid}
+    .card{border-width:1.5px}
     .cell{font-size:11pt}
     header{padding:0 0 6px}
   }
@@ -95,6 +96,7 @@
         <button class="chip" data-preset="verbos">Verbos</button>
         <button class="chip" data-preset="numeros">Números 1–30</button>
         <button class="chip" data-preset="casa">La casa</button>
+        <button class="chip" data-preset="unidad2">Unidad2</button>
       </div>
       <div class="row">
         <div>
@@ -150,6 +152,7 @@ const PRESETS = {
   clase:"lápiz\ncuaderno\nlibro\nsilla\nmesa\nmochila\npizarra\nprofesor\ntijeras\npapel\nborrador\nregla\nventana\npuerta\nreloj\ncomputadora\nmapa\ngoma\ncarpeta\ncompañero",
   verbos:"comer\nbeber\ncorrer\nhablar\nleer\nescribir\ndormir\ncaminar\njugar\ncocinar\nbailar\ncantar\nestudiar\ntrabajar\nabrir\ncerrar\npensar\nquerer\nvivir\naprender\ncomprar\nviajar\nnadar\nreír",
   casa:"cama\nsilla\nmesa\npuerta\nventana\ncocina\nbaño\nsofá\nlámpara\nespejo\nalmohada\ncobija\nplato\ntaza\ncuchara\ntenedor\nnevera\nducha\njardín\ntecho\npiso\npared\nllave\nreloj",
+  unidad2:"La cocina\nEl salón\nEl comedor\nEl dormitorio\nEl baño\nEl jardín\nEl garaje\nLa mesa\nLa silla\nEl sofá\nEl sillón\nLa cama\nEl armario\nLa estantería\nLa lámpara\nLa alfombra\nEl espejo\nLa bañera\nLa ducha\nLa nevera\nLa tele\nEn\nDentro (de)\nFuera (de)\nEncima (de)\nDebajo (de)\nDelante (de)\nDetrás (de)\nAl lado (de)\nEntre",
   numeros:Array.from({length:30},(_,i)=>String(i+1)).join("\n")
 };
 
