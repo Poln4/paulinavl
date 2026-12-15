@@ -62,15 +62,71 @@
     border:1px solid #cfe0cd;color:#2b4a36}
   .called:first-child{background:#e6f4ec;border-color:var(--green);font-weight:700}
   .done{color:var(--green);font-weight:700}
-  @media print{
-    nav,header .sub,#controls,#panelCantar,.callbtns,.hint{display:none!important}
-    #panelCartones{display:block!important}
-    body{background:#fff}
-    main{max-width:none;padding:0}
-    #cards{grid-template-columns:repeat(2,1fr);gap:10px}
-    .card{border-width:1.5px}
-    .cell{font-size:11pt}
-    header{padding:0 0 6px}
+    @media print{
+    nav, header .sub, #controls, #panelCantar, .callbtns, .hint {
+      display: none !important;
+    }
+    #panelCartones {
+      display: block !important;
+    }
+    body {
+      background: #fff;
+    }
+    main {
+      max-width: none;
+      padding: 0;
+    }
+    header {
+      padding: 0 0 8px;
+    }
+    header h1 {
+      font-size: 1.1rem;
+    }
+
+    /* Usar Flex en lugar de Grid para que el navegador respete los saltos de página */
+    #cards {
+      display: flex !important;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .card {
+      width: calc(50% - 6px); /* 2 cartones por fila */
+      padding: 8px;
+      border-width: 1.5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Salto de página automático cada 4 cartones (2 filas de 2) */
+    .card:nth-child(4n) {
+      break-after: page;
+      page-break-after: always;
+    }
+
+    /* Evitar una hoja en blanco al final si el total es múltiplo de 4 */
+    .card:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+
+    .card h3 {
+      margin-bottom: 4px;
+      font-size: 0.75rem;
+    }
+    .grid {
+      gap: 3px;
+    }
+    .cell {
+      padding: 3px;
+      font-size: 10pt;
+      border-radius: 5px;
+    }
+  }
+
+  @page {
+    margin: 10mm;
   }
 </style>
 </head>
